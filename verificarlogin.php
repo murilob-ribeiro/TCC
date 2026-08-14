@@ -1,9 +1,11 @@
 <?php
-session_start();
-require_once "conexao.php";
-
+require_once ('conexao/conexao.php');
+$mysql = new BancodeDados;
+$mysql -> conecta;
 $lemail = $_POST['email'];
 $lsenha = $_POST['senha'];
+
+
 
 $sql = "SELECT * FROM usuarios WHERE email = ?";
 $stmt = $conexao->prepare($sql);
