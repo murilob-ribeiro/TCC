@@ -10,4 +10,4 @@ if ( $conexao->connect_error) {
 } //verifica se ouve erro na conexao
 
 $conexao->set_charset("utf8mb4"); //codificação pra suportar acentos, emojis, etc
-?>
+?> 
