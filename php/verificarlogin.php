@@ -21,7 +21,7 @@ if($total==1){
           }
           else{
           echo"<script language='javascript' type='text/javascript'>
-          alert('Bem vindo!');window.location.href='usuario.php';
+          alert('Bem vindo!');window.location.href='index.php';
           </script>";
           }
      }
