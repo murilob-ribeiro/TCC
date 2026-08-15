@@ -28,7 +28,7 @@ if($total==1){
       else {
       	  echo"<script language='javascript' type='text/javascript'>
             alert('senha ou email invalido');window.location.href
-            ='login.php';</script>";
+            ='login.html';</script>";
       }
       $mysql->fechar();
  ?>
