@@ -1,2 +1,35 @@
-# TCC
-Arquivos de construção do nosso site/projeto para catalogação de peças para um brechó, cuja finalidade, é aumentar o fluxo de clientes da loja via uma nova maneira de visualizar quais peças estão disponíveis ou não, e contatar a vendedora caso tenha interesse. 
+# Vitrine Virtual - Tomie Brechó
+
+> **Projeto de Conclusão de Curso (TCC)**  
+> Plataforma web de vitrine virtual desenvolvida para o Tomie Brechó, focada na exibição de peças únicas com contato direto via WhatsApp.
+
+---
+
+## Sobre o Projeto
+
+O sistema funciona como um catálogo online para o Tomie Brechó. Os clientes navegam pelos produtos, salvam favoritos e entram em contato direto com a vendedora por meio de Whatsapp ou Instagram.
+
+### Funcionalidades
+* **Clientes:** Visualização do catálogo, ordenação automática (disponíveis no topo), envio de mensagens via WhatsApp, autenticação (tradicional e Google) e lista de favoritos.
+* **Administração:** Níveis de acesso (`cliente`, `dona`, `dev`), cadastro de produtos com upload de imagem e alteração de status da peça.
+
+---
+
+## Tecnologias
+* **Front-end:** HTML5, CSS3, JavaScript
+* **Back-end:** PHP
+* **Banco de Dados:** MySQL
+* **Ferramentas:** GitHub, XAMPP / WampServer
+
+---
+
+## Estrutura do Repositório
+
+```text
+├── admin/                  # Painel administrativo
+├── assets/                 # CSS, JS e imagens do sistema
+├── database/               # Script SQL do banco (schema.sql)
+├── uploads/                # Imagens dos produtos
+├── conexao.php             # Conexão com o banco
+├── index.php               # Vitrine principal
+└── README.md
