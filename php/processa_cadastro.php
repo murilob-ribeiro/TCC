@@ -1,6 +1,7 @@
 <?php
 require "conexao.php";
 
+$nome = $_POST["cnome"];
 $email = $_POST["cemail"];
 $senha = $_POST["csenha"];
 
