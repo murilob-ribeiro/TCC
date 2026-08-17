@@ -3,7 +3,7 @@ class BancodeDados{
 private $host = "localhost"; //o banco roda no meu pc
 private $usuario = "root"; //usuario do mysql
 private $senha = ""; //senha do xampp/wampp (nao tem senha)
-private $banco = ""; //nome do banco de dados
+private $banco = "brecho"; //nome do banco de dados
 public $con;
     
 function conecta(){
