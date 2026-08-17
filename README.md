@@ -29,7 +29,7 @@ O sistema funciona como um catálogo online para o Tomie Brechó. Os clientes na
 ├── admin/                  # Painel administrativo
 ├── assets/                 # CSS, JS e imagens do sistema
 ├── database/               # Script SQL do banco (schema.sql)
+├── html/                   # Páginas e templates em HTML
+├── php/                    # Scripts, processamentos e conexões PHP
 ├── uploads/                # Imagens dos produtos
-├── conexao.php             # Conexão com o banco
-├── index.php               # Vitrine principal
 └── README.md
