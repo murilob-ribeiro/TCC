@@ -1,0 +1,134 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#111;
+    min-height:200vh; /* só para testar scroll */
+}
+
+/* HEADER */
+
+header{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:20px 50px;
+
+    background:#ffffff;
+    border-bottom:1px solid #222;
+
+    z-index:1000;
+}
+
+.logo{
+    color:rgb(0, 0, 0);
+    font-size:1.8rem;
+    font-weight:bold;
+    letter-spacing:2px;
+}
+
+.logo span{
+    color:#6e6e6e;
+}
+
+nav{
+    display:flex;
+    gap:40px;
+}
+
+nav a{
+    text-decoration:none;
+    color:#000000;
+    font-weight:500;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:white;
+}
+
+.favoritos{
+    background:#505050;
+    color:rgb(255, 255, 255);
+    border:none;
+    padding:12px 25px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.ultimos-drops{
+    padding: 100px 50px;
+    background: #ffffff;
+}
+
+.ultimos-drops h2{
+    color: #292929;
+    font-size: 1.8rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+}
+
+.produtos{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: flex-start;
+}
+
+.produto{
+    width: 220px;
+    background: #fdfdfd;
+    position: relative;
+    overflow: hidden;
+}
+
+.produto img{
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+}
+
+.tag{
+    position: absolute;
+    top: 15px;
+    left: 15px;
+
+    background: #616161;
+    color: rgb(255, 255, 255);
+
+    padding: 8px 15px;
+    font-weight: bold;
+}
+
+.info{
+    padding: 20px;
+}
+
+.marca{
+    color: #999;
+}
+
+.info h3{
+    color: rgb(37, 37, 37);
+    margin: 10px 0;
+    height: 50px;
+}
+
+.preco{
+    color: #363636;
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
