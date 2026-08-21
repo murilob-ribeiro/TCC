@@ -17,6 +17,7 @@ CREATE TABLE IF NOT EXISTS produtos (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(120) NOT NULL,
     descricao TEXT NULL,
+    tamanho TEXT NOT NULL,
     preco DECIMAL(10,2) NOT NULL,
     foto VARCHAR(255) NOT NULL,
     status ENUM ('disponivel', 'indisponivel') DEFAULT 'disponivel', --ENUM cria uma coluna que aceita apeans um valor escolhido de uma lista fechada e pré-definida de strings.
