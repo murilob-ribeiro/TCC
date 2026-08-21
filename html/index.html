@@ -31,7 +31,7 @@
           <div class="linha"><span class="letra-grande">B</span><span class="letras-pequenas">em</span></div>
           <div class="linha"><span class="letra-grande">V</span><span class="letras-pequenas">indo</span></div>
         </div>
-          <form action="processa_cadastro.php" method="post">
+          <form action="./php/verificarlogin.php" method="post">
         <!-- Frase abaixo do título — troque pelo texto do seu brechó -->
         <p class="subtitulo">Sua conta, suas compras, seu estilo — tudo em um só lugar.</p>
 
@@ -45,13 +45,15 @@
         <div class="divisor">Ou</div>
 
         <!-- Campo de e-mail + botão de entrar -->
-        <input class="campo-email" type="email" placeholder="Digite seu e-mail">
+        <input class="campo-email" type="email" name="email" placeholder="Digite seu e-mail">
+        <input class="campo-email" type="password" name="senha" placeholder="Digite sua Senha">
+        
         <button class="botao-entrar" type="button">Entrar com e-mail</button>
-
+          </form>
         <!-- Link para cadastro -->
-        <p class="texto-cadastro">Não tem uma conta? <a href="#">Cadastre-se</a></p>
+        <p class="texto-cadastro">Não tem uma conta? <a href="cadastro.html">Cadastre-se</a></p>
       </div>
-
+        
       <!-- Rodapé -->
       <div class="rodape-links">
         <a href="#">Ajuda</a><span>/</span>
