@@ -10,5 +10,5 @@ $contato = $_POST['contato'];
 $stmt = $conexao->prepare("INSERT INTO produtos (nome,descricao,tamanho,preco,status,contato) values (?,?,?,?,?,?)");
 $stmt->bind_param("sssdss", $nome, $descricao, $tamanho, $preco, $status, $contato);
 $stmt->execute();
-echo"<script> </script>"
+echo"<script language='javascript' type='text/javascript'>alert('roupa cadastrada');window.location.href='tela_dona.html'</script>";
 ?>
