@@ -48,10 +48,12 @@
       <form id="form-cadastro" novalidate>
 
         <!-- Nome completo -->
-        <input class="campo-email" type="text" name="nome" placeholder="Nome completo" autocomplete="name" required>
+        <input class="campo-email" type="text" id="campo-nome" name="nome" placeholder="Nome completo" autocomplete="name" required>
+        <p class="mensagem-erro" id="erro-nome"></p>
 
         <!-- E-mail -->
-        <input class="campo-email" type="email" name="email" placeholder="Digite seu e-mail" autocomplete="email" required>
+        <input class="campo-email" type="email" id="campo-email-cadastro" name="email" placeholder="Digite seu e-mail" autocomplete="email" required>
+        <p class="mensagem-erro" id="erro-email"></p>
 
         <!-- Senha, com botão de mostrar/ocultar -->
         <div class="campo-senha-wrapper">
@@ -64,6 +66,7 @@
           </button>
         </div>
         <p class="dica-senha">Mínimo de 8 caracteres.</p>
+        <p class="mensagem-erro" id="erro-senha"></p>
 
         <!-- Confirmar senha -->
         <div class="campo-senha-wrapper">
@@ -75,26 +78,44 @@
             </svg>
           </button>
         </div>
+        <p class="mensagem-erro" id="erro-confirmar-senha"></p>
 
         <!-- Aceite dos termos -->
         <div class="aceite-termos">
           <input type="checkbox" id="aceite" name="aceite" required>
           <label for="aceite">Li e aceito os <a href="#">Termos de Uso</a> e a <a href="#">Política de Privacidade</a>.</label>
         </div>
+        <p class="mensagem-erro" id="erro-aceite"></p>
+
+        <!-- Mensagem de sucesso (some/aparece via JavaScript) -->
+        <p class="mensagem-sucesso" id="mensagem-sucesso">Conta criada! (isso é só um exemplo — ainda falta ligar no seu sistema de verdade)</p>
 
         <!-- Botão de criar conta -->
         <button class="botao-entrar" type="submit">Criar conta</button>
       </form>
 
       <!-- Link para voltar ao login -->
-      <p class="texto-cadastro">Já tem uma conta? <a href="login.html">Entrar</a></p>
+      <p class="texto-cadastro">Já tem uma conta? <a href="index.html">Entrar</a></p>
     </div>
   </div>
 
-  <!-- ===================== SCRIPT: mostrar/ocultar senha =====================
-       Pequeno script só pra alternar entre "texto" e "senha" nos campos,
-       clicando no ícone do olho. Não faz nenhum envio de dados. -->
+  <!-- ===================== SCRIPT: senha visível + validação =====================
+       1) Alterna entre "texto" e "senha" ao clicar no ícone do olho.
+       2) Antes de "criar a conta", checa se está tudo certo:
+          - nenhum campo obrigatório em branco
+          - senha com pelo menos 8 caracteres
+          - as duas senhas são iguais
+          - a caixinha de termos foi marcada
+          Se algo estiver errado, mostra a mensagem embaixo do campo
+          e NÃO deixa enviar (nem limpa o que a pessoa já digitou).
+
+       IMPORTANTE: aqui ainda não tem nenhum envio de dados de verdade
+       (não salva em banco nenhum, não manda e-mail). Quando você
+       conectar com o seu sistema/backend, é só trocar o trecho
+       marcado como "AQUI VOCÊ CONECTA COM SEU SISTEMA" mais abaixo. -->
   <script>
+
+    // -------- 1. Mostrar/ocultar senha --------
     document.querySelectorAll('.botao-mostrar-senha').forEach(function (botao) {
       botao.addEventListener('click', function () {
         var campo = document.getElementById(botao.dataset.alvo);
@@ -102,6 +123,88 @@
         campo.type = oculto ? 'text' : 'password';
         botao.setAttribute('aria-label', oculto ? 'Ocultar senha' : 'Mostrar senha');
       });
+    });
+
+
+    // -------- 2. Validação do formulário --------
+    var form = document.getElementById('form-cadastro');
+    var mensagemSucesso = document.getElementById('mensagem-sucesso');
+
+    // Mostra uma mensagem de erro embaixo de um campo específico
+    function mostrarErro(idMensagem, texto) {
+      var el = document.getElementById(idMensagem);
+      el.textContent = texto;
+      el.style.display = 'block';
+    }
+
+    // Limpa todas as mensagens de erro (chamado toda vez que reenvia)
+    function limparErros() {
+      document.querySelectorAll('.mensagem-erro').forEach(function (el) {
+        el.textContent = '';
+        el.style.display = 'none';
+      });
+      mensagemSucesso.style.display = 'none';
+    }
+
+    form.addEventListener('submit', function (evento) {
+      evento.preventDefault(); // impede o navegador de recarregar a página
+      limparErros();
+
+      var nome = document.getElementById('campo-nome').value.trim();
+      var email = document.getElementById('campo-email-cadastro').value.trim();
+      var senha = document.getElementById('campo-senha').value;
+      var confirmarSenha = document.getElementById('campo-confirmar-senha').value;
+      var aceite = document.getElementById('aceite').checked;
+
+      var temErro = false;
+
+      if (nome === '') {
+        mostrarErro('erro-nome', 'Digite seu nome completo.');
+        temErro = true;
+      }
+
+      // checagem simples de e-mail (formato "algo@algo.algo")
+      var emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (email === '') {
+        mostrarErro('erro-email', 'Digite seu e-mail.');
+        temErro = true;
+      } else if (!emailValido) {
+        mostrarErro('erro-email', 'Digite um e-mail válido.');
+        temErro = true;
+      }
+
+      if (senha === '') {
+        mostrarErro('erro-senha', 'Crie uma senha.');
+        temErro = true;
+      } else if (senha.length < 8) {
+        mostrarErro('erro-senha', 'A senha precisa ter no mínimo 8 caracteres.');
+        temErro = true;
+      }
+
+      if (confirmarSenha === '') {
+        mostrarErro('erro-confirmar-senha', 'Confirme sua senha.');
+        temErro = true;
+      } else if (senha !== confirmarSenha) {
+        mostrarErro('erro-confirmar-senha', 'As senhas não são iguais.');
+        temErro = true;
+      }
+
+      if (!aceite) {
+        mostrarErro('erro-aceite', 'Você precisa aceitar os termos para continuar.');
+        temErro = true;
+      }
+
+      if (temErro) {
+        return; // para tudo aqui — não deixa "criar a conta"
+      }
+
+      // ---------- AQUI VOCÊ CONECTA COM SEU SISTEMA ----------
+      // Neste ponto todos os campos já foram validados. É aqui que,
+      // futuramente, você vai enviar os dados (nome, email, senha)
+      // pro seu backend/banco de dados criar a conta de verdade.
+      // Por enquanto, só mostramos a mensagem de sucesso abaixo:
+      mensagemSucesso.style.display = 'block';
+      form.reset();
     });
   </script>
 
