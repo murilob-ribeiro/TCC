@@ -17,7 +17,7 @@ if($total==1){
 		    $_SESSION['nivel'] = $dados['nivel'];
                 if($_SESSION['nivel']=="dona"){
 		            echo"<script language='javascript' type='text/javascript'>
-                    alert('você esta logado');window.location.href='../dona/tela_dona.html';
+                    alert('você esta logado');window.location.href='../html/tela_dona.html';
                     </script>";
                 }
 		        else if ($_SESSION['nivel']=="dev"){ 
