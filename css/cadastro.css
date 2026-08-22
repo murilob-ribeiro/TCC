@@ -188,6 +188,36 @@ body {
 }
 
 
+/* -------- 7.1 MENSAGENS DE ERRO NOS CAMPOS --------
+   Ficam escondidas por padrão (display: none). O JavaScript no
+   final do cadastro.html mostra o texto certo aqui quando algum
+   campo está errado ou em branco. */
+.mensagem-erro {
+  display: none;
+  color: #c0392b;
+  font-size: 11px;
+  margin: -4px 0 10px;
+  line-height: 1.4;
+}
+
+
+/* -------- 7.2 MENSAGEM DE SUCESSO --------
+   Aparece quando o formulário passa em todas as validações.
+   Também some por padrão até o JavaScript exibir. */
+.mensagem-sucesso {
+  display: none;
+  color: #1e7e34;
+  background: #eaf6ec;
+  border: 1px solid #cdead2;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 12px;
+  line-height: 1.4;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+
 /* -------- 7.1 CAMPO DE SENHA COM BOTÃO "MOSTRAR/OCULTAR" -------- */
 .campo-senha-wrapper {
   position: relative;
