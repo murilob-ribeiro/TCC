@@ -26,12 +26,13 @@ if($total==1){
             </script>";
         }
     }else{
-         echo "Senha inválida";
+             echo"<script language='javascript' type='text/javascript'>
+    alert('senha invalida');window.location.href='../html/login.html';</script>";
     }
 } 
 else {
     echo"<script language='javascript' type='text/javascript'>
-    alert('email invalido');window.location.href='login.html';</script>";
+    alert('email invalido');window.location.href='../html/login.html';</script>";
 }
 $mysql->fechar();
 ?>
