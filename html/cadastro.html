@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Criar conta — [Nome do Brechó]</title>
+
+  <!-- Fontes usadas no título "Cadastre-se": letra grande caligráfica
+       (Herr Von Muellerhoff) + restante em versalete (Cormorant Garamond) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Herr+Von+Muellerhoff&family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Todo o visual desta tela está no arquivo cadastro.css -->
+  <link rel="stylesheet" href="cadastro.css">
+</head>
+<body>
+
+  <!-- ===================== CAIXA DE CADASTRO ===================== -->
+  <div class="caixa-cadastro">
+    <div class="conteudo-formulario">
+
+      <!-- ícone pequeno acima do título -->
+      <div class="icone-topo">
+        <svg viewBox="0 0 24 24" fill="#111">
+          <path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/>
+        </svg>
+      </div>
+
+      <!-- Título "Cadastre-se" -->
+      <div class="titulo-marca">
+        <div class="linha"><span class="letra-grande">C</span><span class="letras-pequenas">adastre-se</span></div>
+      </div>
+
+      <!-- Frase abaixo do título — troque pelo texto do seu brechó -->
+      <p class="subtitulo">Crie sua conta e aproveite as novidades do brechó.</p>
+
+      <!-- Botão de cadastro com Google (visual pronto, funcionalidade você conecta depois) -->
+      <button class="botao-google" type="button">
+        <svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.9 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.1 8 3l6-6C34.6 5.1 29.6 3 24 3 12.4 3 3 12.4 3 24s9.4 21 21 21 21-9.4 21-21c0-1.4-.1-2.7-.4-4.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.9 19 13 24 13c3.1 0 5.8 1.1 8 3l6-6C34.6 5.1 29.6 3 24 3 15.6 3 8.4 7.9 6.3 14.7z"/><path fill="#4CAF50" d="M24 45c5.5 0 10.5-2.1 14.3-5.6l-6.6-5.6C29.6 35.6 26.9 36.5 24 36.5c-5.3 0-9.7-3.1-11.3-7.5l-6.6 5.1C8.3 40 15.5 45 24 45z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.2 5.7l6.6 5.6C40.3 36.9 45 31 45 24c0-1.4-.1-2.7-.4-3.5z"/></svg>
+        Cadastrar com Google
+      </button>
+
+      <!-- Divisor "Ou" -->
+      <div class="divisor">Ou</div>
+
+      <!-- ---------- FORMULÁRIO ---------- -->
+      <form id="form-cadastro" novalidate>
+
+        <!-- Nome completo -->
+        <input class="campo-email" type="text" name="nome" placeholder="Nome completo" autocomplete="name" required>
+
+        <!-- E-mail -->
+        <input class="campo-email" type="email" name="email" placeholder="Digite seu e-mail" autocomplete="email" required>
+
+        <!-- Senha, com botão de mostrar/ocultar -->
+        <div class="campo-senha-wrapper">
+          <input class="campo-email" type="password" id="campo-senha" name="senha" placeholder="Crie uma senha" autocomplete="new-password" required minlength="8">
+          <button class="botao-mostrar-senha" type="button" data-alvo="campo-senha" aria-label="Mostrar senha">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+        <p class="dica-senha">Mínimo de 8 caracteres.</p>
+
+        <!-- Confirmar senha -->
+        <div class="campo-senha-wrapper">
+          <input class="campo-email" type="password" id="campo-confirmar-senha" name="confirmar_senha" placeholder="Confirme sua senha" autocomplete="new-password" required minlength="8">
+          <button class="botao-mostrar-senha" type="button" data-alvo="campo-confirmar-senha" aria-label="Mostrar senha">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Aceite dos termos -->
+        <div class="aceite-termos">
+          <input type="checkbox" id="aceite" name="aceite" required>
+          <label for="aceite">Li e aceito os <a href="#">Termos de Uso</a> e a <a href="#">Política de Privacidade</a>.</label>
+        </div>
+
+        <!-- Botão de criar conta -->
+        <button class="botao-entrar" type="submit">Criar conta</button>
+      </form>
+
+      <!-- Link para voltar ao login -->
+      <p class="texto-cadastro">Já tem uma conta? <a href="index.html">Entrar</a></p>
+    </div>
+  </div>
+
+  <!-- ===================== SCRIPT: mostrar/ocultar senha =====================
+       Pequeno script só pra alternar entre "texto" e "senha" nos campos,
+       clicando no ícone do olho. Não faz nenhum envio de dados. -->
+  <script>
+    document.querySelectorAll('.botao-mostrar-senha').forEach(function (botao) {
+      botao.addEventListener('click', function () {
+        var campo = document.getElementById(botao.dataset.alvo);
+        var oculto = campo.type === 'password';
+        campo.type = oculto ? 'text' : 'password';
+        botao.setAttribute('aria-label', oculto ? 'Ocultar senha' : 'Mostrar senha');
+      });
+    });
+  </script>
+
+</body>
+</html>
