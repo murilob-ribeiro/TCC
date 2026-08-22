@@ -21,7 +21,6 @@ CREATE TABLE IF NOT EXISTS produtos (
     preco DECIMAL(10,2) NOT NULL,
     foto VARCHAR(255) NOT NULL,
     status ENUM ('disponivel', 'indisponivel') DEFAULT 'disponivel', --ENUM cria uma coluna que aceita apeans um valor escolhido de uma lista fechada e pré-definida de strings.
-    contato_vendedora VARCHAR(20) NOT NULL, --Ex: '5511999999999' (WhatsApp)
     criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
