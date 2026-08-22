@@ -1,11 +1,11 @@
 <?php
-require_once ('conexao/conexao.php');
+require_once ('conexao.php');
 $mysql = new BancodeDados;
-$mysql -> conecta;
+$mysql -> conecta();
 $lemail = $_POST['email'];
 $lsenha = $_POST['senha'];
-$sqlstring = "SELECT * FROM brecho WHERE email = '$lemail'";
-echo $sqlstring;
+$sqlstring = "SELECT * FROM usuarios WHERE email = '$lemail'";
+
 $result = @mysqli_query($mysql->con, $sqlstring);
 $total = $result -> num_rows;
 if($total==1){
@@ -17,7 +17,7 @@ if($total==1){
 		    $_SESSION['nivel'] = $dados['nivel'];
                 if($_SESSION['nivel']=="dona"){
 		            echo"<script language='javascript' type='text/javascript'>
-                    alert('você esta logado');window.location.href='dona.php';
+                    alert('você esta logado');window.location.href='../dona/tela_dona.html';
                     </script>";
                 }
 		        else if ($_SESSION['nivel']=="dev"){ 
@@ -29,14 +29,16 @@ if($total==1){
                     echo"<script language='javascript' type='text/javascript'>
                     alert('Bem vindo!');window.location.href='index.php';
                     </script>";}
+        }else{
+             echo "Senha inválida";
         }
       	
 } 
-      else {
+else {
       	  echo"<script language='javascript' type='text/javascript'>
-            alert('senha ou email invalido');window.location.href
+            alert('email invalido');window.location.href
             ='login.html';</script>";
       }
       $mysql->fechar();
  ?>
-?>
+
