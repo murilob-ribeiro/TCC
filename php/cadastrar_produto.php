@@ -1,5 +1,5 @@
 <?php
-require "../php/conexao.php";
+require "conexao.php";
 $mysql = new BancodeDados;
 $mysql->conecta();
 $nome = $_POST['nome'];
