@@ -8,7 +8,7 @@ CREATE TABLE IF NOT EXISTS  usuarios (
     nome VARCHAR(100) NOT NULL,
     email VARCHAR(100) NOT NULL UNIQUE,
     senha VARCHAR(255) NULL,
-    nivel ENUM('cliente, dona, dev') DEFAULT 'cliente',
+    nivel ENUM('cliente', 'dona', 'dev') DEFAULT 'cliente',
     criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
