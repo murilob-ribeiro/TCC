@@ -7,5 +7,8 @@ $preco = $_POST['preco'];
 $status = $_POST['status'];
 $contato = $_POST['contato'];
 
-$stmt = $conexao->prepare("INSERT INTO produtos")
+$stmt = $conexao->prepare("INSERT INTO produtos (nome,descricao,tamanho,preco,status,contato) values (?,?,?,?,?,?)");
+$stmt->bind_param("sssdss", $nome, $descricao, $tamanho, $preco, $status, $contato);
+$stmt->execute();
+echo"<script> </script>"
 ?>
