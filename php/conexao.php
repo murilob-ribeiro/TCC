@@ -7,13 +7,13 @@ private $banco = "brecho"; //nome do banco de dados
 public $con;
     
 function conecta(){
- $this->con = mysqli($this->host,$this->usuario,$this->senha,$this->banco);
+ $this->con = new mysqli($this->host,$this->usuario,$this->senha,$this->banco);
     if(!$this->con){
         die("erro na conexão");
 }
 }
         function fechar(){
-            msqli_close($this->con);
+            mysqli_close($this->con);
             return;
         }
 }
