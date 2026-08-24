@@ -36,5 +36,7 @@ CREATE TABLE IF NOT EXISTS favoritos (
     FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE,
     FOREIGN KEY (produto_id) REFERENCES produtos(id) ON DELETE CASCADE
 );
+INSERT INTO usuarios (nome, email, senha, nivel)
+VALUES ('adm', 'adm@gmail.com', '$2y$10$UWpr9FuVXVvl4peXW7XfLO3WeRVYgznZBZlaNmGOtqRnhoT1uxgPG', 'dona'); --senha 12345678.
 
 
