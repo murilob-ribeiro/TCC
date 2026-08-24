@@ -113,3 +113,110 @@ body{
     font-size:.9rem;
     letter-spacing:1px;
 }
+/* PRODUTOS */
+
+.conteudo{
+    padding:40px;
+    
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:25px;
+}
+
+
+/* CARD */
+
+.produto{
+    background:#fff;
+    position:relative;
+
+    border:1px solid #eee;
+
+    text-align:center;
+
+    padding-bottom:10px;
+
+    transition:.2s;
+}
+
+.produto:hover{
+    box-shadow:0 2px 8px rgba(0,0,0,.12);
+}
+
+
+/* CORAÇÃO */
+
+.favorito{
+    position:absolute;
+
+    top:15px;
+    left:15px;
+
+    font-size:28px;
+
+    color:#222;
+
+    cursor:pointer;
+
+    z-index:2;
+}
+
+
+/* IMAGEM */
+
+.imagem-produto{
+    width:100%;
+    height:230px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    overflow:hidden;
+}
+
+.imagem-produto img{
+    width:100%;
+    height:100%;
+
+    object-fit:contain;
+}
+
+
+/* LOJA */
+
+.loja{
+    background:#f5f5f5;
+
+    padding:8px;
+
+    margin:10px 8px 8px;
+
+    font-size:14px;
+
+    letter-spacing:1px;
+}
+
+
+/* NOME */
+
+.nome-produto{
+    padding:0 10px;
+
+    font-size:15px;
+
+    color:#333;
+}
+
+
+/* PREÇO */
+
+.preco{
+    margin-top:20px;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    color:#111;
+}
