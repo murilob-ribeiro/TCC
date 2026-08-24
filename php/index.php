@@ -1,7 +1,6 @@
 <html>
     <head>
-        <meta charset="UTF-8">
-        <link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="../css/estilo.css">
     </head>
     <body>
         <div class="header">
@@ -12,31 +11,56 @@
             <a href="Conjuntos">Conjuntos</a>
             <a href="Contato">Contato</a>
             <button href="Favoritos">Favoritos</button>
+            <?php 
+                        session_start();
+                  if ($_SESSION['log'] == "ativo"){
+    echo "<a href='logout.php'>Sair</a>";
+        }else{      
+    echo"<a href='../html/login.html'>Entrar</a><br>";  
+    echo"<a href='../html/cadastro.html'>Criar conta</a>";    
+        }?> 
         </div>
         <hr class="linha">
         <div class="conteudo">
            <?php
-        require_once("conexao.php");
-        $mysql = new BancodeDados;
-        $mysql -> conecta();
-        $sqlstring = 'select * from produtos order by nome';
-        $query = @mysqli_query($mysql->con, $sqlstring);
-	    echo "<table border='1px'>";
-	    echo "<tr><th width='30px' align='center'>Id</th><th width='100px'>Nome</th><th width='100px'>tamanho</th><th width='100px'>Descrição</th><th width='100px'>preço</th><th width='100px'>status</th> ";
-            while($dados=mysqli_fetch_array($query)){
-		echo "<tr>";
-		echo "<td align='center'>". $dados['id']."</td>";
-		echo "<td align='center'><b>". $dados['nome']."</b></td>";
-		echo "<td align='center'><b>". $dados['tamanho']."</b></td>";
-		echo  "<td align='center'><b>". $dados['descricao']."</b></td>";
-        echo  "<td align='center'><b>". $dados['preco']."</b></td>";
-        echo  "<td align='center'><b>". $dados['status']."</b></td>";
-        echo "</tr>";
-	}
-	echo "</table>";
 
-	$mysql->fechar();
-           ?> 
+require_once("conexao.php");
+
+$mysql = new BancodeDados;
+$mysql->conecta();
+
+$sqlstring = "SELECT * FROM produtos ORDER BY nome";
+$query = mysqli_query($mysql->con, $sqlstring);
+
+while($dados = mysqli_fetch_array($query)){
+
+    echo "
+    <div class='produto'>
+
+        <div class='favorito'>
+            ♡
+        </div>
+
+        <div class='imagem-produto'>
+            <img src='../img/roupa.png' alt='".$dados['nome']."'>
+        </div>
+
+        <div class='nome-produto'>
+            ".$dados['nome']."
+        </div>
+
+        <div class='preco'>
+            R$ ".number_format($dados['preco'], 2, ',', '.')."
+        </div>
+
+    </div>
+    ";
+}
+
+$mysql->fechar();
+
+?>
+
         </div>
         <div class="footer">
             
