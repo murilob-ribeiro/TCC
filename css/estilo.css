@@ -1,0 +1,115 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+    color:#222;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+}
+
+/* HEADER */
+
+.header{
+    display:flex;
+    align-items:center;
+    gap:35px;
+
+    padding:20px 50px;
+
+    background:#ffffff;
+    border-bottom:1px solid #222;
+
+    font-size:1.8rem;
+    font-weight:bold;
+    letter-spacing:2px;
+    color:#000;
+}
+
+.header a{
+    text-decoration:none;
+    color:#000;
+    font-size:1rem;
+    font-weight:500;
+    letter-spacing:normal;
+    transition:.3s;
+}
+
+.header a:hover{
+    color:#6e6e6e;
+}
+
+.header button{
+    margin-left:auto;
+
+    background:#505050;
+    color:#fff;
+    border:none;
+    padding:12px 25px;
+    font-weight:bold;
+    font-size:.95rem;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.header button:hover{
+    background:#292929;
+}
+
+/* LINHA */
+
+.linha{
+    border:none;
+    border-top:1px solid #ddd;
+}
+
+/* CONTEÚDO / TABELA DE PRODUTOS */
+
+.conteudo{
+    flex:1;
+    padding:40px 50px;
+}
+
+.conteudo table{
+    width:100%;
+    border-collapse:collapse;
+    background:#fff;
+    box-shadow:0 1px 4px rgba(0,0,0,.1);
+}
+
+.conteudo table th{
+    background:#292929;
+    color:#fff;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    font-size:.85rem;
+    padding:14px 10px;
+    text-align:center;
+}
+
+.conteudo table td{
+    padding:12px 10px;
+    text-align:center;
+    border-bottom:1px solid #eee;
+    color:#363636;
+}
+
+.conteudo table tr:hover{
+    background:#f9f9f9;
+}
+
+/* FOOTER */
+
+.footer{
+    padding:25px 50px;
+    background:#111;
+    color:#fff;
+    text-align:center;
+    font-size:.9rem;
+    letter-spacing:1px;
+}
