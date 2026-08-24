@@ -1,0 +1,126 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+    color:#222;
+    min-height:100vh;
+}
+
+
+/* CONTEÚDO */
+
+.conteudo{
+    padding:40px;
+}
+
+
+/* TABELA */
+
+.conteudo table{
+    width:100%;
+
+    border-collapse:collapse;
+
+    background:#fff;
+
+    border:1px solid #ccc;
+}
+
+
+/* CABEÇALHO */
+
+.conteudo table th{
+    background:#292929;
+
+    color:#fff;
+
+    padding:18px 10px;
+
+    text-align:center;
+
+    font-size:14px;
+
+    text-transform:uppercase;
+
+    letter-spacing:.5px;
+
+    border:1px solid #ddd;
+}
+
+
+/* CÉLULAS */
+
+.conteudo table td{
+    padding:18px 10px;
+
+    text-align:center;
+
+    border:1px solid #ddd;
+
+    font-size:15px;
+
+    color:#222;
+
+    background:#fff;
+}
+
+
+/* LINHAS */
+
+.conteudo table tr{
+    height:80px;
+}
+
+
+/* EFEITO AO PASSAR O MOUSE */
+
+.conteudo table tr:hover td{
+    background:#f8f8f8;
+}
+
+
+/* LINKS DOS ÍCONES */
+
+.conteudo table td a{
+    text-decoration:none;
+}
+
+
+/* ÍCONES */
+
+.conteudo table td img{
+    width:30px;
+    height:30px;
+
+    object-fit:contain;
+
+    transition:.2s;
+}
+
+.conteudo table td img:hover{
+    transform:scale(1.1);
+}
+
+
+/* LINKS ABAIXO DA TABELA */
+
+.conteudo > a{
+    display:inline-block;
+
+    margin-top:20px;
+
+    color:#333;
+
+    text-decoration:none;
+
+    font-size:15px;
+}
+
+.conteudo > a:hover{
+    color:#777;
+}
