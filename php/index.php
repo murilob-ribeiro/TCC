@@ -1,6 +1,7 @@
 <html>
     <head>
-
+        <meta charset="UTF-8">
+        <link rel="stylesheet" href="estilo.css">
     </head>
     <body>
         <div class="header">
