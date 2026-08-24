@@ -1,0 +1,113 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+    color:#222;
+    min-height:100vh;
+
+    padding:50px;
+}
+
+
+/* FORMULÁRIO */
+
+form{
+    width:500px;
+    margin:auto;
+
+    background:#fff;
+
+    padding:30px;
+
+    border:1px solid #ddd;
+
+    box-shadow:0 1px 4px rgba(0,0,0,.1);
+}
+
+
+/* INPUTS */
+
+input{
+    width:100%;
+
+    padding:10px;
+
+    margin:5px 0 15px;
+
+    border:1px solid #ccc;
+
+    font-size:15px;
+}
+
+input:focus{
+    outline:none;
+    border-color:#555;
+}
+
+
+/* SELECT */
+
+select{
+    width:100%;
+
+    padding:10px;
+
+    margin:5px 0 15px;
+
+    border:1px solid #ccc;
+
+    background:#fff;
+
+    font-size:15px;
+}
+
+
+/* BOTÃO */
+
+button{
+    width:100%;
+
+    padding:12px;
+
+    background:#050505;
+
+    color:white;
+
+    border:none;
+
+    font-weight:bold;
+
+    font-size:15px;
+
+    cursor:pointer;
+}
+
+button:hover{
+    background:#080808;
+}
+
+
+/* LINKS */
+
+a{
+    display:block;
+
+    width:500px;
+
+    margin:15px auto 0;
+
+    color:#333;
+
+    font-size:15px;
+
+    text-decoration:none;
+}
+
+a:hover{
+    color:#777;
+}
