@@ -1,3 +1,6 @@
+<head>
+ <meta name="robots" content="noindex, nofollow">
+</head>
 <?php
 require_once "conexao.php";
 
