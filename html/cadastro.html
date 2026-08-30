@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta name="robots" content="noindex, nofollow">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Criar conta — [Nome do Brechó]</title>
@@ -13,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Herr+Von+Muellerhoff&family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
   <!-- Todo o visual desta tela está no arquivo cadastro.css -->
-  <link rel="stylesheet" href="cadastro.css">
+  <link rel="stylesheet" href="../css/cadastro.css">
 </head>
 <body>
 
@@ -46,19 +45,19 @@
       <div class="divisor">Ou</div>
 
       <!-- ---------- FORMULÁRIO ---------- -->
-      <form id="form-cadastro" novalidate>
+      <form id="form-cadastro" novalidate method="post" action="../php/verificar_cadastro.php">
 
         <!-- Nome completo -->
-        <input class="campo-email" type="text" id="campo-nome" name="nome" placeholder="Nome completo" autocomplete="name" required>
+        <input class="campo-email" type="text" id="campo-nome" name="cnomes" placeholder="Nome completo" autocomplete="name" required>
         <p class="mensagem-erro" id="erro-nome"></p>
 
         <!-- E-mail -->
-        <input class="campo-email" type="email" id="campo-email-cadastro" name="email" placeholder="Digite seu e-mail" autocomplete="email" required>
+        <input class="campo-email" type="email" id="campo-email-cadastro" name="cemail" placeholder="Digite seu e-mail" autocomplete="email" required>
         <p class="mensagem-erro" id="erro-email"></p>
 
         <!-- Senha, com botão de mostrar/ocultar -->
         <div class="campo-senha-wrapper">
-          <input class="campo-email" type="password" id="campo-senha" name="senha" placeholder="Crie uma senha" autocomplete="new-password" required minlength="8">
+          <input class="campo-email" type="password" id="campo-senha" name="csenha" placeholder="Crie uma senha" autocomplete="new-password" required minlength="8">
           <button class="botao-mostrar-senha" type="button" data-alvo="campo-senha" aria-label="Mostrar senha">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/>
@@ -89,14 +88,14 @@
         <p class="mensagem-erro" id="erro-aceite"></p>
 
         <!-- Mensagem de sucesso (some/aparece via JavaScript) -->
-        <p class="mensagem-sucesso" id="mensagem-sucesso">Conta criada! (isso é só um exemplo — ainda falta ligar no seu sistema de verdade)</p>
+        <p class="mensagem-sucesso" id="mensagem-sucesso"></p>
 
         <!-- Botão de criar conta -->
         <button class="botao-entrar" type="submit">Criar conta</button>
       </form>
 
       <!-- Link para voltar ao login -->
-      <p class="texto-cadastro">Já tem uma conta? <a href="index.html">Entrar</a></p>
+      <p class="texto-cadastro">Já tem uma conta? <a href="login.html">Entrar</a></p>
     </div>
   </div>
 
@@ -195,9 +194,12 @@
         temErro = true;
       }
 
-      if (temErro) {
-        return; // para tudo aqui — não deixa "criar a conta"
-      }
+     if (temErro) {
+  return;
+}
+
+// Envia os dados para verificar_cadastro.php
+form.submit();
 
       // ---------- AQUI VOCÊ CONECTA COM SEU SISTEMA ----------
       // Neste ponto todos os campos já foram validados. É aqui que,
