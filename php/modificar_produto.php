@@ -1,7 +1,5 @@
-
 <html>
 	<head>
-		 
 	</head>
 <body>
     <?php
@@ -10,28 +8,91 @@ require_once("conexao.php");
 $mysql = new BancodeDados;
 $mysql->conecta();
 $id = $_GET['id'];
-$nome = $_GET['nome'];
 $sqlstring = "SELECT * FROM produtos WHERE id = $id";
 $query = mysqli_query($mysql->con, $sqlstring);
 $dados = mysqli_fetch_array($query);
-echo "Modificar Peça ID:".$dados['id'];
 echo "<br>NOME: ".$dados['nome'];
 
 echo "<form name='nome' action='' method='POST'>";
-echo "<p>Nome:<input type='text' name='nome'><input type='submit' name='mudar' value='alterar'>";
+echo "<p>Nome:<input type='text' name='nome'><input type='submit' name='mudarnome' value='alterar'>";
 echo "</form>";
 echo "<form name='descricao' action='' method='POST'><br>";
-echo "<p>Descrição:<input type='text' name='descricao'><input type='submit' name='mudar' value='alterar'>";
+echo "<p>Descrição:<input type='text' name='descricao'><input type='submit' name='mudardesc' value='alterar'>";
 echo "</form>";
 echo "<form name='tamanho' action='' method='POST'><br>";
-echo "<p>Tamanho:<input type='' name=''><input type='submit' name='mudar' value='alterar'>";
+echo "<p>Tamanho:<input type='text' name='tamanho'><input type='submit' name='mudartamanho' value='alterar'>";
 echo "</form>";
 echo "<form name='preco' action='' method='POST'><br>";
-echo "<p>Preço:<input type='' name=''><input type='submit' name='mudar' value='alterar'>";
+echo "<p>Preço:<input type='number' step='0.01' min='0' name='preco'><input type='submit' name='mudarpreco' value='alterar'>";
+echo "</form>";
+echo "<form name='foto' action='' method='POST'><br>";
+echo "<p>Foto:<input type='file' name='foto' accept='image/*'><input type='submit' name='mudarfoto' value='alterar'>";
 echo "</form>";
 echo "<form name='status' action='' method='POST'><br>";
-echo "<p>Status:";
+echo "<p>Status:<select name='status'>
+                <option value='disponivel'>disponivel</option>
+                <option value='indisponivel'>indisponivel</option>
+            </select><input type='submit' name='mudarstatus' value='alterar'>";
+            
 echo "</form>";
 
 
+  if(isset($_POST['mudarnome'])){
+    $nome=$_POST['nome'];
+    $sqlstring = "update produtos set nome='$nome' where id=$id ";
+$query = @mysqli_query($mysql->con, $sqlstring);
+          		if($query){
+				echo"<script language='javascript' type='text/javascript'>alert('Alterou com sucesso !');window.location.href='produto_cadastrado.php'</script>";
+      			  }else{
+         			 echo"<script language='javascript' type='text/javascript'>alert('N�o foi poss�vel alterar o tipo');window.location.href='produto_cadastrado.php'</script>";
+
+		}    
+  }
+  
+  elseif(isset($_POST['mudardesc'])){ 
+    $descricao=$_POST['descricao'];
+    $sqlstring = "update produtos set descricao='$descricao' where id=$id";
+$query = @mysqli_query($mysql->con, $sqlstring);
+            		if($query){
+				echo"<script language='javascript' type='text/javascript'>alert('Alterou com sucesso !');window.location.href='produto_cadastrado.php'</script>";
+      			  }else{
+         			 echo"<script language='javascript' type='text/javascript'>alert('N�o foi poss�vel alterar o tipo');window.location.href='produto_cadastrado.php'</script>";
+
+		}    
+  }
+  
+  elseif(isset($_POST['mudartamanho'])){ 
+    $tamanho=$_POST['tamanho'];  
+    $sqlstring = "update produtos set tamanho='$tamanho' where id=$id";
+$query = @mysqli_query($mysql->con, $sqlstring);
+           		if($query){
+				echo"<script language='javascript' type='text/javascript'>alert('Alterou com sucesso !');window.location.href='produto_cadastrado.php'</script>";
+      			  }else{
+         			 echo"<script language='javascript' type='text/javascript'>alert('N�o foi poss�vel alterar o tipo');window.location.href='produto_cadastrado.php'</script>";
+
+		}    
+  }
+  
+  elseif(isset($_POST['mudarpreco'])){
+    $preco=$_POST['preco'];  
+    $sqlstring = "update produtos set preco='$preco' where id=$id";
+$query = @mysqli_query($mysql->con, $sqlstring);
+          		if($query){
+				echo"<script language='javascript' type='text/javascript'>alert('Alterou com sucesso !');window.location.href='produto_cadastrado.php'</script>";
+      			  }else{
+         			 echo"<script language='javascript' type='text/javascript'>alert('N�o foi poss�vel alterar o tipo');window.location.href='produto_cadastrado.php'</script>";
+
+		}    
+  }
+  elseif(isset($_POST['mudarstatus'])){ 
+    $status1 = $_POST['status'];
+    $sqlstring = "update produtos set status='$status1' where id=$id";
+$query = @mysqli_query($mysql->con, $sqlstring);
+          		if($query){
+				echo"<script language='javascript' type='text/javascript'>alert('Alterou com sucesso !');window.location.href='produto_cadastrado.php'</script>";
+      			  }else{
+         			 echo"<script language='javascript' type='text/javascript'>alert('N�o foi poss�vel alterar o tipo');window.location.href='produto_cadastrado.php'</script>";
+
+		}    
+  }
 
