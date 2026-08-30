@@ -17,17 +17,17 @@ if($total==1){
 		    $_SESSION['nivel'] = $dados['nivel'];
                 if($_SESSION['nivel']=="dona"){
 		            echo"<script language='javascript' type='text/javascript'>
-                    alert('você esta logado');window.location.href='../html/tela_dona.html';
+                    window.location.href='../html/tela_dona.html';
                     </script>";
                 }
 		        else if ($_SESSION['nivel']=="dev"){ 
 		            echo"<script language='javascript' type='text/javascript'>
-                    alert('você esta logado');window.location.href='dev.php';
+                    window.location.href='dev.php';
                     </script>";
 			    }
                 else{
                     echo"<script language='javascript' type='text/javascript'>
-                    alert('Bem vindo!');window.location.href='index.php';
+                    window.location.href='index.php';
                     </script>";}
         }else{
                    	  echo"<script language='javascript' type='text/javascript'>
