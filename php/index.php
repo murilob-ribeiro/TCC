@@ -4,18 +4,16 @@
     </head>
     <body>
         <div class="header">
-            TOMIE BRECHÓ
-            <a href="Lançamentos">Lançamentos</a>
-            <a href="Vestidos">Vestidos</a>
-            <a href="Saias">Saias</a>
-            <a href="Conjuntos">Conjuntos</a>
+            <a href="index.php"><h1>TOMIE BRECHÓ</h1></a>
+            <a href="lancamentos.php">Lançamentos</a>
             <a href="Contato">Contato</a>
-            <button href="Favoritos">Favoritos</button>
+            <button><a href="Favoritos.php">Favoritos</a></button>
             <?php 
                         session_start();
-                  if ($_SESSION['log'] == "ativo"){
+                 if (isset($_SESSION['log']) && $_SESSION['log'] == "ativo"){
     echo "<a href='logout.php'>Sair</a>";
-        }else{      
+        }else{    
+            $_SESSION['log'] = 'desativado';  
     echo"<a href='../html/login.html'>Entrar</a><br>";  
     echo"<a href='../html/cadastro.html'>Criar conta</a>";    
         }?> 
@@ -37,12 +35,10 @@ while($dados = mysqli_fetch_array($query)){
     echo "
     <div class='produto'>
 
-        <div class='favorito'>
-            ♡
-        </div>
 
+<a href='mostra_roupa.php?id=".$dados['id']."'>
         <div class='imagem-produto'>
-            <img src='../img/roupa.png' alt='".$dados['nome']."'>
+            <img src='../uploads/".$dados['foto']."' alt='".$dados['nome']."'>
         </div>
 
         <div class='nome-produto'>
@@ -52,7 +48,7 @@ while($dados = mysqli_fetch_array($query)){
         <div class='preco'>
             R$ ".number_format($dados['preco'], 2, ',', '.')."
         </div>
-
+</a>
     </div>
     ";
 }
@@ -60,7 +56,6 @@ while($dados = mysqli_fetch_array($query)){
 $mysql->fechar();
 
 ?>
-
         </div>
         <div class="footer">
             
