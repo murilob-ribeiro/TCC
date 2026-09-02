@@ -1,4 +1,5 @@
 <?php
+#conexao logica com banco de dados, garantindo que o arquivo seja incluido apenas uma vez
 require_once "conexao.php";
 
 # 1. Verifica se o formulário foi enviado via POST
