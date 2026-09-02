@@ -20,6 +20,4 @@ $sqlstring = "select * from produtos where id=$id ";
           echo"<script language='javascript' type='text/javascript'>alert('N�o foi poss�vel deletar');window.location.href='produto_cadastrado.php'</script>";
         }
 	#Se a query executou sem erro ($query é "truthy"), mostra um alerta JavaScript de sucesso e redireciona pra produto_cadastrado.php. Se falhou, mostra alerta de erro e redireciona do mesmo jeito.
-
-#Intuito geral do arquivo: é uma página de "excluir produto" — recebe um ID via URL, busca o produto (sem usar o resultado, na prática), deleta do banco, e informa o usuário via alert() do navegador.
 ?>
