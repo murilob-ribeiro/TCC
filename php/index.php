@@ -22,19 +22,23 @@
         <div class="conteudo">
            <?php
 
+##conexao logica com banco de dados, garantindo que o arquivo seja incluido apenas uma vez
 require_once("conexao.php");
 
+##cria objeto da classe BancodeDados (definido no conexao.php) e chama funcao conecta() garantindo conexao com mySQL
 $mysql = new BancodeDados;
 $mysql->conecta();
 
+#busca dados da tabela produtos em ordem alfabetica
 $sqlstring = "SELECT * FROM produtos ORDER BY nome";
 $query = mysqli_query($mysql->con, $sqlstring);
 
+#pega um produto por vez do resultado da consulta e coloca na variavel dados, enquanto ouver produtos, while continua rodando (como um loop... tipo um while loop...hahahaha)
 while($dados = mysqli_fetch_array($query)){
 
+ # Para cada produto encontrado, ele imprime uma <div class='produto'> com um link (<a>) apontando para mostra_roupa.php?id=..., contendo foto nome e preço
     echo "
     <div class='produto'>
-
 
 <a href='mostra_roupa.php?id=".$dados['id']."'>
         <div class='imagem-produto'>
@@ -53,6 +57,7 @@ while($dados = mysqli_fetch_array($query)){
     ";
 }
 
+#fecha conexao com mysql e embaixo rodape
 $mysql->fechar();
 
 ?>
