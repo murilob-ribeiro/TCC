@@ -9,6 +9,7 @@
             <a href="Contato">Contato</a>
             <button><a href="Favoritos.php">Favoritos</a></button>
             <?php 
+#inicia sessao, se ja estiver logado disponibilza opcao de sair. Se nao estiver, disponibiliza as opcoes ou de entrar ou de criar uma conta
                         session_start();
                  if (isset($_SESSION['log']) && $_SESSION['log'] == "ativo"){
     echo "<a href='logout.php'>Sair</a>";
@@ -22,14 +23,18 @@
         <div class="conteudo">
            <?php
 
+#conexao logica com banco de dados, garantindo que o arquivo seja incluido apenas uma vez
 require_once("conexao.php");
 
+##cria objeto da classe BancodeDados (definido no conexao.php) e chama funcao conecta() garantindo conexao com mySQL
 $mysql = new BancodeDados;
 $mysql->conecta();
 
+#ordena produtos pela ordem de criacao (qual foi criado primeiro, produtos cadastrados antigos aparecem primeiro e os mais novos em seguida)
 $sqlstring = "SELECT * FROM produtos ORDER BY criado_em";
 $query = mysqli_query($mysql->con, $sqlstring);
 
+#pega um produto por vez do resultado da consulta e coloca na variavel dados
 while($dados = mysqli_fetch_array($query)){
 
     echo "
@@ -53,6 +58,7 @@ while($dados = mysqli_fetch_array($query)){
     ";
 }
 
+#fecha conexao com mysql
 $mysql->fechar();
 
 ?>
