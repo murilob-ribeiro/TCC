@@ -3,14 +3,20 @@
 	</head>
 <body>
     <?php
+#inicia a sessao e faz a conexao logica com banco de dados, garantindo que o arquivo seja incluido so uma vez
       session_start();
 require_once("conexao.php");
+#cria objeto da classe BancodeDados (definido no conexao.php) e chama funcao conecta() garantindo conexao com mySQL
 $mysql = new BancodeDados;
 $mysql->conecta();
+#Pega o valor do parâmetro id que veio na URL (ex: pagina.php?id=5). $_GET é um array superglobal do PHP que armazena dados enviados via query string.
 $id = $_GET['id'];
 $sqlstring = "SELECT * FROM produtos WHERE id = $id";
+#Monta uma query SQL que busca o produto com aquele id, executa (mysqli_query) e pega o resultado como array (mysqli_fetch_array).
 $query = mysqli_query($mysql->con, $sqlstring);
 $dados = mysqli_fetch_array($query);
+
+#campos dos quais se podem modificar no produto (nome, descricao, tamanho, etc.)
 echo "<br>NOME: ".$dados['nome'];
 
 echo "<form name='nome' action='' method='POST'>";
@@ -37,6 +43,7 @@ echo "<p>Status:<select name='status'>
 echo "</form>";
 
 
+#Logica na mudanca de cada campo, se nao for possivel a alteracao, exibe mensagem de erro
   if(isset($_POST['mudarnome'])){
     $nome=$_POST['nome'];
     $sqlstring = "update produtos set nome='$nome' where id=$id ";
