@@ -1,6 +1,8 @@
 <?php
 
+#inicia/continua sessao ja existente do php
 session_start();
+
 
 require_once("conexao.php");
 
