@@ -10,7 +10,6 @@ $sqlstring = "select * from produtos where id=$id ";
 	$query = @mysqli_query($mysql->con, $sqlstring);
 	$dados = @mysqli_fetch_array($query);
 #Monta uma query SQL que busca o produto com aquele id, executa (mysqli_query) e pega o resultado como array (mysqli_fetch_array).
-#O @ na frente suprime mensagens de erro do PHP (não recomendado, porque esconde problemas). Nesse trecho específico, $dados nem chega a ser usado depois — parece um resquício de código (talvez fosse usado pra mostrar o nome do produto deletado, por exemplo).
 	$sqlstring = "delete from produtos  where id=$id";
 	 $query = @mysqli_query($mysql->con, $sqlstring);
 	#Monta e executa a query que efetivamente deleta o produto com aquele id da tabela produtos.
