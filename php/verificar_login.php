@@ -1,5 +1,6 @@
 <?php
 require_once('conexao.php'); // importa a classe de conexão
+session_start();
 $mysql = new BancodeDados;
 $mysql->conecta(); // conecta ao banco
 
@@ -19,7 +20,6 @@ if($total==1){
     // compara a senha digitada com o hash guardado no banco
     // (password_verify checa o hash gerado pelo password_hash lá no cadastro)
     if (password_verify($lsenha, $dados['senha'])){
-        session_start(); // inicia a sessão do usuário
         $_SESSION['id'] = $dados['id'];
         $_SESSION['log'] = 'ativo';
         $_SESSION['nivel'] = $dados['nivel']; // nível de acesso do usuário (dona/dev/cliente)
