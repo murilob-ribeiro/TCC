@@ -1,0 +1,240 @@
+/* =========================================================
+   FONTE PERSONALIZADA — ASTON SCRIPT
+   ---------------------------------------------------------
+   Esta fonte foi adicionada manualmente ao projeto.
+   
+   Para trocar a fonte script do sistema, altere a variável
+   "--fonte-script" dentro do :root abaixo.
+   
+   IMPORTANTE:
+   A Aston Script NÃO será aplicada ao site inteiro.
+   Ela só será usada nos elementos que utilizarem:
+   
+       font-family: var(--fonte-script);
+   
+   ========================================================= */
+
+@font-face {
+    font-family: "Aston Script";
+    
+    /* Caminho até o arquivo da fonte.
+       base.css está dentro de /css
+       e a fonte está dentro de /fonts */
+    src: url("../fonts/Aston Script.ttf") format("truetype");
+}
+
+
+/* =========================================================
+   1. VARIÁVEIS GLOBAIS (:root)
+   ========================================================= */
+
+:root {
+
+    /* -----------------------------------------------------
+       CORES PRINCIPAIS
+       ----------------------------------------------------- */
+    --preto: #1b1815;
+    --branco: #ffffff;
+    --creme: #faf7f2;
+    --bege: #f2ece0;
+    --linha: #e2dbc9;
+    --cinza-texto: #75705f;
+    --dourado: #a3854f;
+    --dourado-suave: #cdb383;
+    --verde-disp: #5c7a5e;
+    --vermelho-esg: #a15c53;
+
+
+    /* -----------------------------------------------------
+       FONTES DO SISTEMA
+       ----------------------------------------------------- */
+
+    /* FONTE SCRIPT
+       -----------------------------------------------------
+       ALTERAÇÃO FEITA:
+       Antes: Herr Von Muellerhoff
+       Agora: Aston Script
+
+       Esta variável controla apenas os elementos que
+       utilizam "var(--fonte-script)".
+       ----------------------------------------------------- */
+    --fonte-script: 'Aston Script', cursive;
+
+    /* Fonte serifada usada em outros elementos */
+    --fonte-serif: 'Cormorant Garamond', 'Times New Roman', serif;
+
+    /* Fonte principal do sistema */
+    --fonte-sans: 'Jost', 'Inter', sans-serif;
+
+
+    /* -----------------------------------------------------
+       SOMBRAS PRONTAS
+       ----------------------------------------------------- */
+    --sombra-suave: 0 16px 34px -20px rgba(27,24,21,.4);
+    --sombra-suave-sm: 0 8px 18px -12px rgba(27,24,21,.3);
+}
+
+
+/* =========================================================
+   2. RESET DE CSS E CONFIGURAÇÕES BÁSICAS
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* Rolagem suave */
+html { 
+    scroll-behavior: smooth;
+}
+
+
+/* =========================================================
+   CONFIGURAÇÃO DO BODY
+   ========================================================= */
+
+body {
+    background: var(--creme);
+    color: var(--preto);
+
+    /* 
+       A fonte padrão do site continua sendo Jost.
+       A Aston Script NÃO será aplicada aqui.
+    */
+    font-family: var(--fonte-sans);
+
+    font-weight: 300;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* =========================================================
+   LINKS
+   ========================================================= */
+
+a { 
+    color: inherit;
+}
+
+
+/* =========================================================
+   IMAGENS
+   ========================================================= */
+
+img { 
+    max-width: 100%;
+    display: block;
+}
+
+
+/* =========================================================
+   3. ELEMENTOS DECORATIVOS
+   ========================================================= */
+
+.faixa-listrada {
+    height: 1px;
+    width: 100%;
+
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        var(--dourado-suave) 25%,
+        var(--dourado-suave) 75%,
+        transparent 100%
+    );
+}
+
+
+/* =========================================================
+   4. ESTILOS DE BOTÕES
+   ========================================================= */
+
+.botao {
+    display: inline-block;
+
+    /* Botões continuam usando a fonte Jost */
+    font-family: var(--fonte-sans);
+
+    font-weight: 500;
+    font-size: .72rem;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    text-align: center;
+
+    color: var(--branco);
+    background: var(--preto);
+
+    border: 1px solid var(--preto);
+    padding: 14px 30px;
+
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+
+/* Efeito ao passar o mouse */
+.botao:hover {
+    background: var(--creme);
+    color: var(--preto);
+}
+
+
+/* =========================================================
+   BOTÃO SECUNDÁRIO
+   ========================================================= */
+
+.botao.secundario { 
+    background: transparent; 
+    color: var(--preto); 
+    border-color: var(--preto); 
+}
+
+.botao.secundario:hover { 
+    background: var(--preto); 
+    color: var(--branco); 
+}
+
+
+/* =========================================================
+   BOTÃO DE PERIGO / EXCLUSÃO
+   ========================================================= */
+
+.botao.perigo { 
+    background: var(--vermelho-esg); 
+    border-color: var(--vermelho-esg); 
+}
+
+.botao.perigo:hover { 
+    background: transparent; 
+    color: var(--vermelho-esg); 
+}
+
+
+/* =========================================================
+   BOTÃO DESABILITADO
+   ========================================================= */
+
+.botao.desabilitado,
+.botao.desabilitado:hover {
+    background: var(--bege);
+    border-color: var(--linha);
+    color: var(--cinza-texto);
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   BOTÃO PEQUENO
+   ========================================================= */
+
+.botao.pequeno {
+    padding: 9px 18px;
+    font-size: .64rem;
+    letter-spacing: 1.6px;
+}
