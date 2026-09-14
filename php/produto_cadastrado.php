@@ -1,50 +1,99 @@
-<html>
- <head>
-    <!-- CSS específico dessa tela de produtos cadastrados -->
-    <link rel="stylesheet" href="../css/prodcadastrado.css">
+<?php
+require_once __DIR__ . '/includes/auth_dona.php';
+require_once __DIR__ . '/conexao.php';
+
+$mysql = new BancodeDados();
+$mysql->conecta();
+
+$total        = (int) $mysql->con->query("SELECT COUNT(*) c FROM produtos")->fetch_assoc()['c'];
+$disponiveis  = (int) $mysql->con->query("SELECT COUNT(*) c FROM produtos WHERE status = 'disponivel'")->fetch_assoc()['c'];
+$esgotados    = (int) $mysql->con->query("SELECT COUNT(*) c FROM produtos WHERE status = 'indisponivel'")->fetch_assoc()['c'];
+
+$produtos = $mysql->con->query("SELECT * FROM produtos ORDER BY criado_em DESC");
+?>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Produtos cadastrados — Tomie Brechó</title>
+<link rel="stylesheet" href="../css/prodcadastrado.css">
 </head>
 <body>
-    <!-- cabeçalho simples só com link de voltar (essa página parece ser só pra admin/dona da loja) -->
-    <div class="header">
-        <a href='../html/tela_dona.html'>Voltar para tela de cadastro</a>
+
+<div class="painel-header">
+    <h1><span>&#10022;</span>Painel Tomie Brechó</h1>
+    <nav class="painel-nav">
+        <a href="../html/tela_dona.php">+ Novo produto</a>
+        <a href="index.php">Ver loja</a>
+        <a href="logout.php">Sair</a>
+    </nav>
+</div>
+
+<div class="painel-stats">
+    <div class="stat-card">
+        <div class="numero"><?php echo $total; ?></div>
+        <div class="rotulo">Peças cadastradas</div>
     </div>
-    <hr class="linha">
-    <div class="conteudo">
- <?php
-    session_start(); // inicia/retoma a sessão
-    require_once("conexao.php"); // importa a classe de conexão
-    $mysql = new BancodeDados;
-    $mysql->conecta(); // conecta ao banco
+    <div class="stat-card">
+        <div class="numero"><?php echo $disponiveis; ?></div>
+        <div class="rotulo">Disponíveis</div>
+    </div>
+    <div class="stat-card">
+        <div class="numero"><?php echo $esgotados; ?></div>
+        <div class="rotulo">Esgotadas</div>
+    </div>
+</div>
 
-    // busca todos os produtos cadastrados, ordenados por id crescente
-    $sqlstring = 'select * from produtos order by id ASC';
-    $query = @mysqli_query($mysql->con, $sqlstring);
+<div class="painel-conteudo">
+<?php if ($produtos && $produtos->num_rows > 0): ?>
+    <div class="tabela-wrap">
+        <table class="tabela-produtos">
+            <thead>
+                <tr>
+                    <th>Foto</th>
+                    <th>Nome</th>
+                    <th>Tamanho</th>
+                    <th>Preço</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php while ($dados = $produtos->fetch_assoc()):
+                    $disponivel = $dados['status'] === 'disponivel';
+                ?>
+                <tr>
+                    <td><img class="miniatura-produto" src="../uploads/<?php echo htmlspecialchars($dados['foto']); ?>" alt=""></td>
+                    <td><b><?php echo htmlspecialchars($dados['nome']); ?></b></td>
+                    <td><?php echo htmlspecialchars($dados['tamanho']); ?></td>
+                    <td>R$ <?php echo number_format((float) $dados['preco'], 2, ',', '.'); ?></td>
+                    <td>
+                        <span class="pill-status <?php echo $disponivel ? 'disponivel' : 'indisponivel'; ?>">
+                            <?php echo $disponivel ? 'Disponível' : 'Esgotado'; ?>
+                        </span>
+                    </td>
+                    <td>
+                        <div class="acoes-tabela">
+                            <a class="icone-acao" href="modificar_produto.php?id=<?php echo (int) $dados['id']; ?>" title="Editar">&#9998;</a>
+                            <a class="icone-acao" href="apagar_produto.php?id=<?php echo (int) $dados['id']; ?>" title="Apagar" onclick="return confirm('Apagar esta peça permanentemente? Essa ação não pode ser desfeita.');">&#128465;</a>
+                            <form class="form-status-inline" action="alternar_status.php" method="post">
+                                <input type="hidden" name="id" value="<?php echo (int) $dados['id']; ?>">
+                                <input type="hidden" name="novo_status" value="<?php echo $disponivel ? 'indisponivel' : 'disponivel'; ?>">
+                                <button type="submit"><?php echo $disponivel ? 'Marcar esgotado' : 'Marcar disponível'; ?></button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                <?php endwhile; ?>
+            </tbody>
+        </table>
+    </div>
+<?php else: ?>
+    <div class="tabela-vazia">Nenhuma peça cadastrada ainda. <a href="../html/tela_dona.php">Cadastre a primeira!</a></div>
+<?php endif; ?>
+</div>
 
-    // monta a tabela HTML que vai listar os produtos
-    echo "<table border='1px'>";
-    // cabeçalho da tabela, com as colunas de dados + colunas de ação (modificar/apagar)
-    echo "<tr><th width='30px' align='center'>Id</th><th width='100px' '>Foto</th><th width='100px'>Nome</th><th width='100px'>Descrição</th><th width='100px'>tamanho</th><th width='100px'>preço</th><th width='100px'>status</th><th width='100px'>Modificar</th><th width='100px'>Apagar</th> ";
-
-    // percorre cada produto retornado do banco e monta uma linha (<tr>) da tabela
-    while($dados = mysqli_fetch_array($query)){
-        echo "<tr>";
-        echo "<td align='center'>". $dados['id']."</td>";
-        echo "<td align='center'><img class='foto-produto' src='../uploads/".$dados['foto']."' alt='".$dados['nome']."'></td>";
-        echo "<td align='center'><b>". $dados['nome']."</b></td>";
-        echo "<td align='center'><b>". $dados['descricao']."</b></td>";
-        echo "<td align='center'><b>". $dados['tamanho']."</b></td>";
-        echo "<td align='center'><b>". $dados['preco']."</b></td>";
-        echo "<td align='center'><b>". $dados['status']."</b></td>";
-
-        // botão/ícone que leva pra tela de edição, passando o id do produto na URL
-        echo "<td align='center'><a href='modificar_produto.php?id=".$dados['id']."'><img src='../img/modificar.png' width='30px' height='30px'></a>";
-
-        // botão/ícone que leva pra tela de apagar, passando id e nome do produto na URL
-        echo "<td align='center'><a href='apagar_produto.php?id=".$dados['id']."&nome=".$dados['nome']."'><img src='../img/apagar.png' width='30px' height='30px'></a>";
-
-        echo "</tr>";
-    }
-    echo "</table>";
-    ?>
-    </body>
-    </html>
+<?php $mysql->fechar(); ?>
+</body>
+</html>
