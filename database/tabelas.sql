@@ -24,7 +24,7 @@ CREATE TABLE IF NOT EXISTS produtos (
     status ENUM ('disponivel', 'indisponivel') DEFAULT 'disponivel', 
     criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
- 
+
 -- TABELA DE FAVORITOS (RELACIONAMENTO ENTRE USUÁRIO E PRODUTO)
 CREATE TABLE IF NOT EXISTS favoritos (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -37,5 +37,10 @@ CREATE TABLE IF NOT EXISTS favoritos (
     FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE,
     FOREIGN KEY (produto_id) REFERENCES produtos(id) ON DELETE CASCADE
 );
-INSERT INTO usuarios (nome, email, senha, nivel)
-VALUES ('adm', 'adm@gmail.com', '$2y$10$UWpr9FuVXVvl4peXW7XfLO3WeRVYgznZBZlaNmGOtqRnhoT1uxgPG', 'dona');
+INSERT INTO usuarios (nome, email, senha, foto, nivel)
+VALUES ('adm', 'adm@gmail.com', '$2y$10$UWpr9FuVXVvl4peXW7XfLO3WeRVYgznZBZlaNmGOtqRnhoT1uxgPG', '', 'dona');
+
+INSERT INTO produtos (id, nome, tamanho, preco, foto)
+VALUES ('1','Mini Saia','PP','59.99','mini_saia.jpg');
+INSERT INTO produtos (id, nome, tamanho, preco, foto)
+VALUES ('2','Camiseta','M','49.00','camiseta.jpg');
