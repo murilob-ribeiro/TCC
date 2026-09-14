@@ -625,3 +625,65 @@ produto em tablets e telas médias */
         padding: 26px 18px 14px; 
     }
 }
+.redes-sociais {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    width: 100%;
+}
+
+.instagram-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.instagram-link svg {
+    width: 35px;
+    height: 35px;
+    fill: white;
+}
+
+.whatsapp-icon {
+    font-size: 35px;
+    color: white;
+}
+
+.instagram-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.titulo {
+    font-size: 14px;
+    font-weight: bold;
+    color: white;
+}
+
+.usuario {
+    font-size: 13px;
+    color: #ccc;
+}
+
+.instagram-link:hover {
+    transform: scale(1.05);
+    opacity: 0.8;
+}
+/* =========================================================
+   BANNER PRINCIPAL
+   ========================================================= */
+.banner-site {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.banner-site img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
