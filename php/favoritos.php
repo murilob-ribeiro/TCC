@@ -1,80 +1,69 @@
-<html>
-    <head>
-        <!-- importa o arquivo de estilos (CSS) usado em todo o site -->
-        <link rel="stylesheet" href="../css/estilo.css">
-    </head>
-    <body>
-        <!-- cabeçalho fixo do site, presente em todas as páginas -->
-        <div class="header">
-            <!-- logo/nome da loja, que também funciona como link pra home -->
-            <a href="index.php"><h1>TOMIE BRECHÓ</h1></a>
-            <a href="lancamentos.php">Lançamentos</a>
-            <a href="Contato">Contato</a>
-            <button><a href="index.php">voltar</a></button>
-
-            <?php 
-                session_start(); // inicia/retoma a sessão do usuário (necessário pra usar $_SESSION)
-
-                // verifica se o usuário está logado checando a variável de sessão 'log'
-                if (isset($_SESSION['log']) && $_SESSION['log'] == "ativo"){
-                    // se está logado, mostra o link de "Sair" (logout)
-                    echo "<a href='logout.php'>Sair</a>";
-                } else {    
-                    // se não está logado, define 'log' como desativado (garante que a variável exista)
-                    $_SESSION['log'] = 'desativado';  
-                    // e mostra os links de "Entrar" e "Criar conta"
-                    echo "<a href='../html/login.html'>Entrar</a><br>";  
-                    echo "<a href='../html/cadastro.html'>Criar conta</a>";    
-                }
-            ?> 
-        </div>
-        <hr class="linha">
-
-        <!-- área principal da página, onde a lista de favoritos vai ser exibida -->
-        <div class="conteudo">
 <?php
-require_once("conexao.php"); // importa a classe de conexão com o banco
-$mysql = new BancodeDados;
-$mysql->conecta(); // abre a conexão com o MySQL
+$tituloPagina = "Meus Favoritos";
+require_once __DIR__ . '/includes/header.php';
 
-// checa se existe um usuário logado (id salvo na sessão)
-if (!isset($_SESSION['id'])) {
-    // se não tem id de usuário na sessão, não deixa ver a página de favoritos
-    echo "<h2>Você precisa estar logado para ver seus favoritos.</h2>";
-} else {
-    $id_usuario = $_SESSION['id'];
+$favoritos = null;
+if ($logado) {
+    $stmt = $mysql->con->prepare("
+        SELECT p.*
+        FROM produtos p
+        INNER JOIN favoritos f ON f.produto_id = p.id
+        WHERE f.usuario_id = ?
+        ORDER BY f.criado_em DESC
+    ");
+    $stmt->bind_param("i", $usuarioId);
+    $stmt->execute();
+    $favoritos = $stmt->get_result();
+    $stmt->close();
+}
 
-    // busca todos os produtos favoritados pelo usuário logado,
-    // unindo (INNER JOIN) a tabela 'favoritos' com a tabela 'produtos'
-    // pra trazer os dados completos de cada produto favoritado
-    $sqlstring = "
-        SELECT produtos.*
-        FROM favoritos
-        INNER JOIN produtos 
-        ON favoritos.produto_id = produtos.id
-        WHERE favoritos.usuario_id = $id_usuario
-    ";
-    $query = mysqli_query($mysql->con, $sqlstring);
+$mysql->fechar();
+?>
 
-    // percorre cada produto retornado e monta o HTML de exibição (card do produto)
-    while ($dados = mysqli_fetch_array($query)) {
-        echo "
-        <div class='produto'>
-            <a href='mostra_roupa.php?id=".$dados['id']."'>
-                <div class='imagem-produto'>
-                    <img src='../uploads/".$dados['foto']."' alt='".$dados['nome']."'>
+<div class="titulo-secao">
+    <h2>Meus Favoritos</h2>
+    <div class="traco"></div>
+</div>
+
+<?php if (!$logado): ?>
+    <div class="estado-vazio">
+        <div class="simbolo">&#9825;</div>
+        <h3>Entre para ver seus favoritos</h3>
+        <p>Faça login para guardar as peças que você mais amou.</p>
+        <a class="botao" href="../html/login.html">Entrar</a>
+    </div>
+<?php elseif ($favoritos && $favoritos->num_rows > 0): ?>
+    <div class="grid-produtos">
+        <?php while ($dados = $favoritos->fetch_assoc()):
+            $esgotado = $dados['status'] === 'indisponivel';
+        ?>
+        <div class="produto-card<?php echo $esgotado ? ' indisponivel' : ''; ?>">
+            <button class="favorito-btn ativo" data-id="<?php echo (int) $dados['id']; ?>" data-pagina="favoritos" title="Remover dos favoritos">&#9829;</button>
+
+            <?php if ($esgotado): ?><span class="tag-esgotado">Esgotado</span><?php endif; ?>
+
+            <a class="produto-link" href="mostra_roupa.php?id=<?php echo (int) $dados['id']; ?>">
+                <div class="imagem-produto">
+                    <img src="../uploads/<?php echo htmlspecialchars($dados['foto']); ?>" alt="<?php echo htmlspecialchars($dados['nome']); ?>">
                 </div>
-                <div class='nome-produto'>
-                    ".$dados['nome']."
-                </div>
-                <div class='preco'>
-                    R$ ".number_format($dados['preco'], 2, ',', '.')."
+                <div class="info-produto">
+                    <div class="nome-produto"><?php echo htmlspecialchars($dados['nome']); ?></div>
+                    <div class="linha-info">
+                        <span class="tamanho-produto"><?php echo htmlspecialchars($dados['tamanho']); ?></span>
+                        <span class="preco-produto">R$ <?php echo number_format((float) $dados['preco'], 2, ',', '.'); ?></span>
+                    </div>
                 </div>
             </a>
         </div>
-        ";
-    }
-}
+        <?php endwhile; ?>
+    </div>
+<?php else: ?>
+    <div class="estado-vazio">
+        <div class="simbolo">&#9825;</div>
+        <h3>Nenhum favorito ainda</h3>
+        <p>Clique no coração das peças que você ama para guardá-las aqui.</p>
+        <a class="botao" href="index.php">Ver peças</a>
+    </div>
+<?php endif; ?>
 
-$mysql->fechar(); // fecha a conexão com o banco depois de terminar as consultas
-?>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>
