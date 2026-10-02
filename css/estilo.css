@@ -24,7 +24,7 @@
     align-items: center;               /* Alinha todos os itens verticalmente ao centro */
     gap: 20px;                         /* Espaço entre os elementos da barra */
     padding: 14px 30px;                /* Espaçamento interno */
-    border-bottom: 2px solid var(--preto); /* Borda divisória inferior */
+    border-bottom: 1px solid var(--preto); /* Borda divisória inferior */
     flex-wrap: wrap;                   /* Permite que os itens quebrem linha se a tela for pequena */
 }
 
@@ -92,7 +92,7 @@
 .busca-caixa button {
     border: none;
     border-left: none;
-    background: var(--preto);
+    background: #000000;
     color: var(--branco);
 
     width: 40px;
@@ -151,14 +151,15 @@
 
 .marca {
     text-align: center;
-    padding: 40px 20px 5px;
+    padding: 15px;
     position: relative;
+
 }
 
 /* Estrelas decorativas acima ou ao redor do título */
 .marca .estrela {
     font-size: .85rem;
-    letter-spacing: 6px;
+    letter-spacing: 4px;
 }
 
 /* Título principal do site / Logotipo */
@@ -167,16 +168,16 @@
     font-family: var(--fonte-script);
     font-weight: 700;
     /* clamp(): Ajusta o tamanho da fonte dinamicamente baseado na tela (mínimo, ideal, máximo) */
-    font-size: clamp(2.6rem, 6vw, 4.2rem);
+    font-size: clamp(2.6rem, 6vw, 3.4rem);
     line-height: 1;
     letter-spacing: 1px;
+    padding: 10px;
 }
 
 /* Slogan / Frase curta da marca */
 .marca .tagline {
     display: inline-block;
     margin-top: 6px;
-
     font-size: .62rem;
     letter-spacing: 6px;
     text-transform: uppercase;
