@@ -73,7 +73,7 @@ $numeroWhatsapp = "5511999999999"; // TODO: trocar pelo número real da dona
 <?php if (!empty($mostrarBanner)): ?>
 
 <section class="banner-site">
-    <img src="../img/banner.png" alt="Moda alternativa">
+    <img src="../img/banner.jpeg" alt="Moda alternativa">
 </section>
 
 <?php endif; ?>
