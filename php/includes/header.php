@@ -46,7 +46,7 @@ $numeroWhatsapp = "5511999999999"; // TODO: trocar pelo número real da dona
         <form class="busca-form" action="index.php" method="get">
             <div class="busca-caixa">
                 <input type="text" name="q" placeholder="O que você está procurando?" value="<?php echo htmlspecialchars($termoBusca); ?>">
-                <button type="submit" aria-label="Buscar">&#128269;</button>
+                <button type="submit" aria-label="Buscar"><img class="img" src="../img/lupa2.png"></button>
             </div>
         </form>
         <div class="topbar-lado direita">
