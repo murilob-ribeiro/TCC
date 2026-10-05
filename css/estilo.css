@@ -78,7 +78,6 @@
     font-family: var(--fonte-mono);    /* Fonte estilo máquina de escrever/monoespaçada */
     font-size: .8rem;
     letter-spacing: .5px;
-    text-transform: uppercase;         /* Força a busca em caixa alta */
     background: transparent;
     color: var(--preto);
 }
@@ -220,7 +219,7 @@
    ========================================================= */
 
 .titulo-secao {
-    display: flex;
+    display:flex;
     align-items: center;
     gap: 16px;
     padding: 34px 40px 18px;
@@ -236,10 +235,9 @@
 
 /* Traço tracejado decorativo que preenche o resto da linha */
 .titulo-secao .traco {
-    flex: 1;
-    height: 3px;
-    /* repeating-linear-gradient: cria uma linha pontilhada/retangular estilizada */
-    background: repeating-linear-gradient(90deg, var(--preto) 0 8px, transparent 8px 14px);
+flex: 1;
+height: 1px;
+background: var(--preto);
 }
 
 /* Mensagem de contagem/resultado da busca (ex: "Mostrando resultados para...") */
@@ -263,7 +261,7 @@
     padding: 10px 40px 60px;
     display: flex;
     flex-wrap: wrap;                   /* Permite alinhar lado a lado e quebrar linha */
-    gap: 34px;                         /* Distância entre cada card */
+    gap: 20px;                         /* Distância entre cada card */
 }
 
 /* Card individual do produto */
@@ -272,9 +270,10 @@
     flex: 0 0 calc(25% - 26px);
     position: relative;
     background: var(--branco);
-    border: 3px solid var(--preto);
     box-shadow: var(--sombra-dura);
     transition: transform .18s ease, box-shadow .18s ease;
+    border-radius: 20px;
+
 }
 
 /* Responsividade do Grid: 3 colunas em telas médias */
@@ -295,7 +294,6 @@
 /* Efeito 3D/Pop-out ao passar o mouse por cima do card */
 .produto-card:hover {
     transform: translate(-3px, -3px);
-    box-shadow: 9px 9px 0 var(--preto);
 }
 
 /* Estilização para produtos esgotados/indisponíveis */
@@ -308,6 +306,7 @@
     display: block;
     text-decoration: none;
     color: inherit;
+
 }
 
 /* Botão de favorito posicionando sobre a foto no canto superior esquerdo */
@@ -361,13 +360,14 @@
     width: 100%;
     height: 270px;
     overflow: hidden;                   /* Corta o que passar da altura máxima */
-    border-bottom: 3px solid var(--preto);
+    border-bottom: 2px solid var(--preto);
     background: var(--cinza-claro);
     display: flex;
     align-items: center;
     justify-content: center;
+    border-radius:20px
 }
-
+hover
 /* Imagem do produto ajustada proporcionalmente */
 .imagem-produto img {
     width: 100%;
@@ -465,19 +465,23 @@
     display: grid;
     grid-template-columns: 1.1fr 1fr;  /* Divide em 2 colunas: foto levemente maior que as infos */
     gap: 50px;
+        
 }
 
 .detalhe-imagem {
     position: relative;
-    border: 3px solid var(--preto);
     box-shadow: var(--sombra-dura);
     background: var(--branco);
+    border-radius:20px;
+
 }
 
 .detalhe-imagem img {
     width: 100%;
     height: 560px;
     object-fit: cover;
+    border-radius:20px;
+    
 }
 
 .detalhe-imagem.indisponivel img {
