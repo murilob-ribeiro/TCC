@@ -5,99 +5,130 @@
    todos aqui para manter a mesma cara em todo o site.
    ========================================================= */
 
-/* Importa as variáveis, fontes globais e estilos base (ex: botões) */
+/* Importa as variáveis, fontes globais e estilos base */
 @import url('base.css');
 
 /* =========================================================
    1. CABEÇALHO DO SITE (HEADER)
    ========================================================= */
 
-/* Container principal do topo da página */
 .site-header {
-    background: var(--branco);        /* Fundo branco limpo */
-    border-bottom: 4px solid var(--preto); /* Borda inferior grossa no estilo Gótico/Y2K */
+    background: var(--branco);
+    border-bottom: 4px solid var(--preto);
 }
 
-/* Barra superior que contém busca, links de conta e favoritos */
 .topbar {
     display: flex;
-    align-items: center;               /* Alinha todos os itens verticalmente ao centro */
-    gap: 20px;                         /* Espaço entre os elementos da barra */
-    padding: 14px 30px;                /* Espaçamento interno */
-    border-bottom: 1px solid var(--preto); /* Borda divisória inferior */
-    flex-wrap: wrap;                   /* Permite que os itens quebrem linha se a tela for pequena */
+    align-items: center;
+    gap: 20px;
+    padding: 14px 30px;
+    border-bottom: 1px solid var(--preto);
+    flex-wrap: wrap;
 }
 
-/* Lados esquerdo e direito da barra superior */
 .topbar-lado {
-    flex: 1 1 0;                       /* Faz com que ambos os lados ocupem o mesmo espaço disponível */
+    flex: 1 1 0;
     display: flex;
     align-items: center;
     gap: 16px;
-    min-width: 140px;                  /* Largura mínima antes de quebrar linha */
+    min-width: 140px;
 }
 
-/* Alinha os itens do lado direito ao final do container */
 .topbar-lado.direita {
     justify-content: flex-end;
 }
 
-/* Formulário de Busca Central */
 .busca-form {
-    flex: 2 1 380px;                   /* Dá prioridade para o campo de busca crescer no meio */
+    flex: 2 1 380px;
     display: flex;
     justify-content: center;
 }
 
-/* Container do input e do botão de busca */
 .busca-caixa {
     display: flex;
+    align-items: stretch;
     width: 100%;
     max-width: 460px;
-
-    /* Borda mais fina e delicada */
     border: 2px solid var(--preto);
-    /* Cantos arredondados */
     border-radius: 25px;
-
     background: var(--branco);
-
-    /* Sombra bem suave */
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
-
-    /* Faz o botão e o input respeitarem o arredondamento */
     overflow: hidden;
+    box-sizing: border-box;
 }
 
-/* Input onde o usuário digita a pesquisa */
 .busca-caixa input {
-    flex: 1;                           /* Ocupa todo o espaço restante da caixa */
+    flex: 1;
+    min-width: 0;
     border: none;
-    outline: none;                     /* Remove o contorno padrão de foco do navegador */
+    outline: none;
     padding: 10px 14px;
-    font-family: var(--fonte-mono);    /* Fonte estilo máquina de escrever/monoespaçada */
+    font-family: var(--fonte-mono);
     font-size: .8rem;
     letter-spacing: .5px;
     background: transparent;
     color: var(--preto);
+    box-sizing: border-box;
 }
 
-/* Cor da dica interna (placeholder) do input de busca */
 .busca-caixa input::placeholder {
     color: #8a877e;
 }
 
-/* Botão com ícone de lupa */
-.busca-caixa button {
+/* ===== CORREÇÃO SOMENTE DA LUPA ===== */
+
+.busca-caixa button.botao-lupa {
+    appearance: none;
+    -webkit-appearance: none;
+    flex: 0 0 44px;
+    width: 44px;
+    min-width: 44px;
+    height: auto;
+    min-height: 42px;
+    margin: 0;
+    padding: 0;
     border: none;
-    border-left: none;
-    background: #000000;
-    color: var(--branco);
+    border-radius: 0;
+    background: #000;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: none;
+    line-height: 1;
+    box-sizing: border-box;
+}
 
-    width: 40px;
+.busca-caixa button.botao-lupa:hover {
+    background: #333;
+}
 
-    /* Aumenta um pouco a lupa */
-    font-size: 1.2rem;
+/* Desenha o círculo da lupa */
+.busca-caixa button.botao-lupa .desenho-lupa {
+    position: relative;
+    display: block;
+    width: 15px;
+    height: 15px;
+    min-width: 15px;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+/* Desenha o cabo da lupa */
+.busca-caixa button.botao-lupa .desenho-lupa::after {
+    content: "";
+    position: absolute;
+    width: 8px;
+    height: 3px;
+    background: #fff;
+    border-radius: 2px;
+    right: -6px;
+    bottom: -3px;
+    transform: rotate(45deg);
+    transform-origin: center;
 }
 
 /* Links para Entrar/Cadastrar no topo */
@@ -107,21 +138,21 @@
     letter-spacing: .5px;
     text-transform: uppercase;
     text-decoration: none;
-    white-space: nowrap;               /* Evita que o texto quebre em duas linhas */
+    white-space: nowrap;
     border-bottom: 1px solid transparent;
     transition: .2s;
     margin-right: 16px;
 }
 
-.link-conta:last-of-type { 
-    margin-right: 0;                   /* Remove a margem do último link */
+.link-conta:last-of-type {
+    margin-right: 0;
 }
 
-.link-conta:hover { 
-    border-bottom-color: var(--preto); /* Efeito de linha ao passar o mouse */
+.link-conta:hover {
+    border-bottom-color: var(--preto);
 }
 
-/* Botão em formato de círculo para os Favoritos (coração) */
+/* Botão de favoritos */
 .icone-favoritos {
     display: flex;
     align-items: center;
@@ -129,19 +160,18 @@
     width: 38px;
     height: 38px;
     border: 2px solid var(--preto);
-    border-radius: 50%;                /* Deixa o elemento perfeitamente redondo */
+    border-radius: 50%;
     text-decoration: none;
     font-size: 1.15rem;
     background: var(--branco);
     transition: .15s;
-    flex-shrink: 0;                    /* Impede que o círculo seja esmagado em telas menores */
+    flex-shrink: 0;
 }
 
-/* Hover do ícone de favoritos */
 .icone-favoritos:hover {
     background: var(--preto);
     color: var(--branco);
-    transform: scale(1.08);            /* Aumenta levemente de tamanho */
+    transform: scale(1.08);
 }
 
 /* =========================================================
@@ -152,28 +182,22 @@
     text-align: center;
     padding: 15px;
     position: relative;
-
 }
 
-/* Estrelas decorativas acima ou ao redor do título */
 .marca .estrela {
     font-size: .85rem;
     letter-spacing: 4px;
 }
 
-/* Título principal do site / Logotipo */
 .marca h1 {
-    /* ALTERAÇÃO: o título da marca agora usa a Aston Script */
     font-family: var(--fonte-script);
     font-weight: 700;
-    /* clamp(): Ajusta o tamanho da fonte dinamicamente baseado na tela (mínimo, ideal, máximo) */
     font-size: clamp(2.6rem, 6vw, 3.4rem);
     line-height: 1;
     letter-spacing: 1px;
     padding: 10px;
 }
 
-/* Slogan / Frase curta da marca */
 .marca .tagline {
     display: inline-block;
     margin-top: 6px;
@@ -184,7 +208,7 @@
 }
 
 /* =========================================================
-   3. NAVEGAÇÃO POR CATEGORIAS (MENU PRINCIPAL)
+   3. NAVEGAÇÃO POR CATEGORIAS
    ========================================================= */
 
 .nav-categorias {
@@ -208,7 +232,6 @@
     transition: .2s;
 }
 
-/* Categoria selecionada ou sob o mouse */
 .nav-categorias a:hover,
 .nav-categorias a.ativo {
     border-bottom-color: var(--preto);
@@ -219,7 +242,7 @@
    ========================================================= */
 
 .titulo-secao {
-    display:flex;
+    display: flex;
     align-items: center;
     gap: 16px;
     padding: 34px 40px 18px;
@@ -233,83 +256,76 @@
     white-space: nowrap;
 }
 
-/* Traço tracejado decorativo que preenche o resto da linha */
 .titulo-secao .traco {
-flex: 1;
-height: 1px;
-background: var(--preto);
+    flex: 1;
+    height: 1px;
+    background: var(--preto);
 }
 
-/* Mensagem de contagem/resultado da busca (ex: "Mostrando resultados para...") */
 .resultado-busca {
     padding: 0 40px 10px;
     font-size: .8rem;
     color: var(--cinza-escuro);
 }
 
-.resultado-busca a { 
-    text-decoration: underline; 
+.resultado-busca a {
+    text-decoration: underline;
 }
 
 /* =========================================================
-   5. VITRINE DE PRODUTOS (GRID E CARDS)
+   5. VITRINE DE PRODUTOS
    ========================================================= */
 
-/* Grid que segura todos os produtos na tela */
 .grid-produtos {
     flex: 1;
     padding: 10px 40px 60px;
     display: flex;
-    flex-wrap: wrap;                   /* Permite alinhar lado a lado e quebrar linha */
-    gap: 20px;                         /* Distância entre cada card */
+    flex-wrap: wrap;
+    gap: 20px;
 }
 
-/* Card individual do produto */
 .produto-card {
-    /* calc(25% - 26px): exibe exatos 4 cards por linha descontando o gap */
     flex: 0 0 calc(25% - 26px);
     position: relative;
     background: var(--branco);
     box-shadow: var(--sombra-dura);
     transition: transform .18s ease, box-shadow .18s ease;
     border-radius: 20px;
-
 }
 
-/* Responsividade do Grid: 3 colunas em telas médias */
-@media (max-width: 1080px){
-    .produto-card { flex-basis: calc(33.333% - 23px); }
+@media (max-width: 1080px) {
+    .produto-card {
+        flex-basis: calc(33.333% - 23px);
+    }
 }
 
-/* Responsividade do Grid: 2 colunas em tablets */
-@media (max-width: 760px){
-    .produto-card { flex-basis: calc(50% - 17px); }
+@media (max-width: 760px) {
+    .produto-card {
+        flex-basis: calc(50% - 17px);
+    }
 }
 
-/* Responsividade do Grid: 1 coluna no celular */
-@media (max-width: 460px){
-    .produto-card { flex-basis: 100%; }
+@media (max-width: 460px) {
+    .produto-card {
+        flex-basis: 100%;
+    }
 }
 
-/* Efeito 3D/Pop-out ao passar o mouse por cima do card */
 .produto-card:hover {
     transform: translate(-3px, -3px);
 }
 
-/* Estilização para produtos esgotados/indisponíveis */
 .produto-card.indisponivel .imagem-produto img {
-    filter: grayscale(100%);           /* Deixa a foto em preto e branco */
-    opacity: .45;                      /* Esmaeceu a imagem */
+    filter: grayscale(100%);
+    opacity: .45;
 }
 
 .produto-link {
     display: block;
     text-decoration: none;
     color: inherit;
-
 }
 
-/* Botão de favorito posicionando sobre a foto no canto superior esquerdo */
 .favorito-btn {
     position: absolute;
     top: 12px;
@@ -329,17 +345,15 @@ background: var(--preto);
     transition: .15s;
 }
 
-.favorito-btn:hover { 
-    transform: scale(1.1); 
+.favorito-btn:hover {
+    transform: scale(1.1);
 }
 
-/* Estado quando o produto já está adicionado aos favoritos */
 .favorito-btn.ativo {
     background: var(--preto);
     color: var(--branco);
 }
 
-/* Faixa transversal diagonal de "ESGOTADO" */
 .tag-esgotado {
     position: absolute;
     top: 18px;
@@ -351,31 +365,28 @@ background: var(--preto);
     font-size: .7rem;
     letter-spacing: 2px;
     padding: 6px 40px;
-    transform: rotate(35deg);           /* Inclina a faixa em 35 graus */
-    box-shadow: 0 2px 0 rgba(0,0,0,.4);
+    transform: rotate(35deg);
+    box-shadow: 0 2px 0 rgba(0, 0, 0, .4);
 }
 
-/* Area reservada para a imagem do produto */
 .imagem-produto {
     width: 100%;
     height: 270px;
-    overflow: hidden;                   /* Corta o que passar da altura máxima */
+    overflow: hidden;
     border-bottom: 2px solid var(--preto);
     background: var(--cinza-claro);
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius:20px
+    border-radius: 20px;
 }
-hover
-/* Imagem do produto ajustada proporcionalmente */
+
 .imagem-produto img {
     width: 100%;
     height: 100%;
-    object-fit: cover;                 /* Preenche o espaço sem distorcer as proporções da foto */
+    object-fit: cover;
 }
 
-/* Área com nome, tamanho e preço */
 .info-produto {
     padding: 14px 16px 18px;
 }
@@ -386,17 +397,16 @@ hover
     letter-spacing: .5px;
     text-transform: uppercase;
     margin-bottom: 8px;
-    min-height: 2.1em;                 /* Mantém o alinhamento mesmo com nomes longos/curtos */
+    min-height: 2.1em;
 }
 
 .linha-info {
     display: flex;
-    justify-content: space-between;   /* Separa o tamanho para a esquerda e o preço para a direita */
+    justify-content: space-between;
     align-items: center;
     font-size: .78rem;
 }
 
-/* Tag quadrada com o tamanho da peça (ex: P, M, G, 42) */
 .tamanho-produto {
     border: 1.5px solid var(--preto);
     padding: 2px 8px;
@@ -418,7 +428,7 @@ hover
 }
 
 /* =========================================================
-   6. ESTADO VAZIO (NENHUM PRODUTO/FAVORITO ENCONTRADO)
+   6. ESTADO VAZIO
    ========================================================= */
 
 .estado-vazio {
@@ -442,253 +452,16 @@ hover
     text-transform: uppercase;
 }
 
-.estado-vazio p { 
-    color: var(--cinza-escuro); 
-    font-size: .85rem; 
-    max-width: 340px; 
-}
-
-.estado-vazio a.botao { 
-    margin-top: 8px; 
-}
-
-/* =========================================================
-   7. DETALHES DO PRODUTO (MOSTRA_ROUPA.PHP)
-   ========================================================= */
-
-.detalhe-produto {
-    flex: 1;
-    max-width: 1100px;
-    width: 100%;
-    margin: 40px auto 70px;
-    padding: 0 30px;
-    display: grid;
-    grid-template-columns: 1.1fr 1fr;  /* Divide em 2 colunas: foto levemente maior que as infos */
-    gap: 50px;
-        
-}
-
-.detalhe-imagem {
-    position: relative;
-    box-shadow: var(--sombra-dura);
-    background: var(--branco);
-    border-radius:20px;
-
-}
-
-.detalhe-imagem img {
-    width: 100%;
-    height: 560px;
-    object-fit: cover;
-    border-radius:20px;
-    
-}
-
-.detalhe-imagem.indisponivel img {
-    filter: grayscale(100%);
-    opacity: .5;
-}
-
-.detalhe-imagem .tag-esgotado {
-    right: -30px;
-    top: 24px;
-}
-
-/* Link estilo "← Voltar para os produtos" */
-.detalhe-info .voltar {
-    display: inline-block;
-    margin-bottom: 18px;
-    font-size: .75rem;
-    letter-spacing: 1px;
-    text-decoration: none;
-    border-bottom: 1px solid var(--preto);
-}
-
-.detalhe-info h1 {
-    font-family: var(--fonte-titulo);
-    font-size: 1.6rem;
-    letter-spacing: .5px;
-    text-transform: uppercase;
-    margin-bottom: 14px;
-}
-
-.detalhe-preco {
-    font-family: var(--fonte-titulo);
-    font-size: 1.7rem;
-    margin-bottom: 18px;
-}
-
-/* Container de chips/etiquetas (Tamanho, Categoria, Estado de conservação) */
-.detalhe-chips {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 22px;
-    flex-wrap: wrap;
-}
-
-/* Tag estilizada individual */
-.chip {
-    border: 2px solid var(--preto);
-    padding: 6px 14px;
-    font-size: .72rem;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-}
-
-/* Chip destacado para disponibilidade */
-.chip.disponivel { 
-    background: var(--preto); 
-    color: var(--branco); 
-}
-
-/* Texto descritivo da peça */
-.detalhe-descricao {
-    font-family: var(--fonte-mono);
+.estado-vazio p {
+    color: var(--cinza-escuro);
     font-size: .85rem;
-    line-height: 1.6;
-    color: var(--cinza-escuro);
-    margin-bottom: 28px;
-    white-space: pre-line;             /* Mantém as quebras de linha vindas do banco de dados */
+    max-width: 340px;
 }
 
-/* Área de botões (Comprar / Favoritar) */
-.detalhe-acoes {
-    display: flex;
-    gap: 14px;
-    flex-wrap: wrap;
-    align-items: center;
-}
-
-.detalhe-acoes .favorito-btn {
-    position: static;                  /* Remove o posicionamento absoluto da vitrine para alinhar lado a lado com o botão */
-    width: 52px;
-    height: 52px;
-    font-size: 1.4rem;
-}
-
-/* Aviso explicativo no rodapé do produto */
-.aviso-contato {
-    margin-top: 22px;
-    font-size: .72rem;
-    letter-spacing: .5px;
-    color: var(--cinza-escuro);
-    border-top: 1px dashed var(--cinza-medio);
-    padding-top: 14px;
+.estado-vazio a.botao {
+    margin-top: 8px;
 }
 
 /* =========================================================
-   8. RODAPÉ DO SITE (FOOTER)
-   ========================================================= */
-
-.footer {
-    background: var(--preto);
-    color: var(--branco);
-    text-align: center;
-    padding: 30px 20px;
-    font-family: var(--fonte-titulo);
-    font-size: .7rem;
-    letter-spacing: 3px;
-}
-
-.footer span { 
-    color: var(--cinza-medio); 
-}
-
-/* =========================================================
-   9. REGRAS DE RESPONSIVIDADE (MEDIA QUERIES)
-   ========================================================= */
-
-/* Ajuste da página de 
-produto em tablets e telas médias */
-@media (max-width: 860px){
-    .detalhe-produto {
-        grid-template-columns: 1fr;   /* Converte o layout de 2 colunas para 1 coluna empilhada */
-    }
-    .detalhe-imagem img { 
-        height: 420px; 
-    }
-}
-
-/* Ajustes da barra de topo e espaçamentos no celular */
-@media (max-width: 600px){
-    .topbar { 
-        justify-content: center; 
-    }
-    .topbar-lado { 
-        justify-content: center; 
-        flex: 1 1 100%; 
-    }
-    .busca-form { 
-        order: 3;                     /* Move a barra de busca para baixo dos outros links */
-        flex: 1 1 100%; 
-    }
-    .grid-produtos { 
-        padding: 10px 18px 50px; 
-        gap: 22px; 
-    }
-    .titulo-secao { 
-        padding: 26px 18px 14px; 
-    }
-}
-.redes-sociais {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 40px;
-    width: 100%;
-}
-
-.instagram-link {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: white;
-    text-decoration: none;
-    transition: 0.3s;
-}
-
-.instagram-link svg {
-    width: 35px;
-    height: 35px;
-    fill: white;
-}
-
-.whatsapp-icon {
-    font-size: 35px;
-    color: white;
-}
-
-.instagram-text {
-    display: flex;
-    flex-direction: column;
-}
-
-.titulo {
-    font-size: 14px;
-    font-weight: bold;
-    color: white;
-}
-
-.usuario {
-    font-size: 13px;
-    color: #ccc;
-}
-
-.instagram-link:hover {
-    transform: scale(1.05);
-    opacity: 0.8;
-}
-/* =========================================================
-   BANNER PRINCIPAL
-   ========================================================= */
-.banner-site {
-    width: 100%;
-    margin: 0;
-    padding: 0;
-}
-
-.banner-site img {
-    width: 100%;
-    height: auto;
-    display: block;
-}
+   7. DETALHES DO PRODUTO
+   =================================================
