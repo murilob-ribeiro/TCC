@@ -51,5 +51,6 @@
     </div>
 </div>
 
+<script src="../js/confirmar_logout.js"></script>
 </body>
 </html>
