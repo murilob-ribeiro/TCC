@@ -1,7 +1,7 @@
 <?php
 //estabelece a conexão entre o php e o banco de dados
 class BancodeDados{
-private $host = "localhost:3307"; //o banco roda no meu pc
+private $host = "localhost:3306"; //o banco roda no meu pc
 private $usuario = "root"; //usuario do mysql
 private $senha = ""; //senha do xampp/wampp (nao tem senha)
 private $banco = "brecho"; //nome do banco de dados
