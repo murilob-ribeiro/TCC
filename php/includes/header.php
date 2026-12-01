@@ -1,4 +1,3 @@
-
 <?php
 /**
  * Cabeçalho compartilhado pelas páginas do CLIENTE
@@ -55,7 +54,7 @@ $numeroWhatsapp = "5511999999999"; // TODO: trocar pelo número real da dona
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title><?php echo isset($tituloPagina) ? htmlspecialchars($tituloPagina) . ' — ' : ''; ?>Tomie Brechó</title>
-<link rel="stylesheet" href="../css/estilo.css">
+<link rel="stylesheet" href="../css/estilo.css?v=<?php echo @filemtime(__DIR__ . '/../../css/estilo.css'); ?>">
 <link rel="stylesheet" href="../css/menu_perfil.css?v=<?php echo @filemtime(__DIR__ . '/../../css/menu_perfil.css'); ?>">
 </head>
 <body>
