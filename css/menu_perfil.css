@@ -1,0 +1,265 @@
+/* =========================================================
+   MENU DO PERFIL — janelinha que abre no coração do topo
+   Arquivo separado para facilitar a manutenção.
+   Só aparece quando o usuário está logado.
+   Cores neutras (preto, branco e cinza) definidas logo abaixo:
+   para mudar o visual do menu inteiro, altere só essas variáveis.
+   ========================================================= */
+
+.menu-perfil {
+    --mp-preto: #111111;
+    --mp-branco: #ffffff;
+    --mp-fundo: #ffffff;          /* fundo da lista de opções */
+    --mp-hover: #f2f2f2;          /* fundo da opção ao passar o mouse */
+    --mp-linha: #e4e4e4;          /* linhas divisórias */
+    --mp-cinza: #6b6b6b;          /* textos pequenos */
+    --mp-vermelho: #c62828;       /* hover do "Sair" */
+
+    position: relative;           /* a janelinha se posiciona em relação a ele */
+}
+
+/* garante que a janelinha fique por cima do conteúdo da página */
+.site-header {
+    position: relative;
+    z-index: 50;
+}
+
+/* O botão do coração (é <button>, então zera o padrão do navegador) */
+.menu-perfil-botao {
+    cursor: pointer;
+    padding: 0;
+    font-family: inherit;
+    color: var(--mp-preto);
+    line-height: 1;
+}
+
+/* coração fica preto enquanto o menu está aberto */
+.menu-perfil-botao[aria-expanded="true"] {
+    background: var(--mp-preto);
+    color: var(--mp-branco);
+    transform: scale(1.08);
+}
+
+.menu-perfil-botao:focus-visible {
+    outline: 2px solid var(--mp-preto);
+    outline-offset: 3px;
+}
+
+/* ---------- A JANELINHA ---------- */
+.menu-perfil-janela {
+    position: absolute;
+    top: calc(100% + 14px);
+    right: -4px;
+    width: 290px;
+    background: var(--mp-fundo);
+    border: 2px solid var(--mp-preto);
+    border-radius: 20px;                       /* mesmo arredondamento dos cards de produto */
+    box-shadow: 6px 6px 0 var(--mp-preto);     /* sombra "dura" estilo Y2K */
+    z-index: 1000;
+    transform-origin: top right;               /* abre "saindo" do coração */
+    animation: menuPerfilAbrir .2s cubic-bezier(.2, .8, .3, 1);
+}
+
+.menu-perfil-janela[hidden] {
+    display: none !important;
+}
+
+/* setinha que liga a janelinha ao coração */
+.menu-perfil-janela::before {
+    content: "";
+    position: absolute;
+    top: -9px;
+    right: 17px;
+    width: 14px;
+    height: 14px;
+    background: var(--mp-preto);
+    border-top: 2px solid var(--mp-preto);
+    border-left: 2px solid var(--mp-preto);
+    transform: rotate(45deg);
+    border-radius: 3px 0 0 0;
+}
+
+@keyframes menuPerfilAbrir {
+    from { opacity: 0; transform: translateY(-8px) scale(.94); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ---------- TOPO PRETO (avatar + "Olá, nome!") ---------- */
+.menu-perfil-topo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 22px 20px;
+    background: var(--mp-preto);
+    color: var(--mp-branco);
+    border-radius: 18px 18px 0 0;
+}
+
+/* Avatar com a inicial do nome */
+.menu-perfil-avatar {
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--mp-branco);
+    color: var(--mp-preto);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--fonte-sans);
+    font-size: 1.45rem;
+    font-weight: 500;
+    line-height: 1;
+}
+
+.menu-perfil-texto {
+    min-width: 0;                                  /* permite o nome quebrar em vez de vazar */
+}
+
+.menu-perfil-saudacao {
+    display: block;
+    font-family: var(--fonte-sans);
+    font-size: .8rem;
+    font-weight: 300;
+    color: rgba(255, 255, 255, .7);
+}
+
+.menu-perfil-nome {
+    display: block;
+    margin-top: 1px;
+    font-family: var(--fonte-sans);
+    font-size: 1.3rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--mp-branco);
+    overflow-wrap: anywhere;
+}
+
+/* selo "Administradora" (só aparece para a dona) */
+.menu-perfil-selo {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 2px 11px;
+    border: 1px solid rgba(255, 255, 255, .55);
+    border-radius: 999px;
+    font-family: var(--fonte-sans);
+    font-size: .68rem;
+    font-weight: 400;
+    letter-spacing: .4px;
+    color: var(--mp-branco);
+}
+
+/* ---------- LISTA DE OPÇÕES ---------- */
+.menu-perfil-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px;
+    background: var(--mp-fundo);
+    border-radius: 0 0 18px 18px;
+}
+
+.menu-perfil-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 11px 12px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--mp-preto);
+    transition: background .18s ease;
+}
+
+.menu-perfil-item:hover,
+.menu-perfil-item:focus-visible {
+    background: var(--mp-hover);
+    outline: none;
+}
+
+.menu-perfil-item:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--mp-preto);
+}
+
+/* círculo do ícone */
+.menu-perfil-icone {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border: 1.5px solid var(--mp-preto);
+    border-radius: 50%;
+    background: var(--mp-branco);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background .18s ease, color .18s ease, border-color .18s ease;
+}
+
+.menu-perfil-icone svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.menu-perfil-item:hover .menu-perfil-icone,
+.menu-perfil-item:focus-visible .menu-perfil-icone {
+    background: var(--mp-preto);
+    color: var(--mp-branco);
+}
+
+.menu-perfil-item strong {
+    display: block;
+    font-family: var(--fonte-sans);
+    font-size: .95rem;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.menu-perfil-item small {
+    display: block;
+    margin-top: 2px;
+    font-family: var(--fonte-sans);
+    font-size: .76rem;
+    font-weight: 300;
+    color: var(--mp-cinza);
+}
+
+/* "Sair" fica separado por uma linha lisa e fica vermelho ao passar o mouse */
+.menu-perfil-sair {
+    position: relative;
+    margin-top: 9px;
+}
+
+.menu-perfil-sair::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: 12px;
+    right: 12px;
+    border-top: 1px solid var(--mp-linha);
+}
+
+.menu-perfil-sair:hover .menu-perfil-icone,
+.menu-perfil-sair:focus-visible .menu-perfil-icone {
+    background: var(--mp-vermelho);
+    border-color: var(--mp-vermelho);
+    color: var(--mp-branco);
+}
+
+/* No celular a janelinha não pode vazar da tela */
+@media (max-width: 600px) {
+    .menu-perfil-janela {
+        width: min(290px, calc(100vw - 36px));
+    }
+}
+
+/* Respeita quem desativou animações no sistema */
+@media (prefers-reduced-motion: reduce) {
+    .menu-perfil-janela { animation: none; }
+    .menu-perfil-item,
+    .menu-perfil-icone,
+    .menu-perfil-botao { transition: none; }
+}

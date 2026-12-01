@@ -1,0 +1,289 @@
+/* =====================================================================
+   TELA DE LOGIN — TOMIE BRECHÓ
+   ===================================================================== */
+
+/* O IMPORT PRECISA FICAR OBRIGATORIAMENTE NA PRIMEIRA LINHA */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Herr+Von+Muellerhoff&family=Inter:wght@400;500;600&display=swap');
+
+/* -------- 1. CORES E VARIÁVEIS GERAIS -------- */
+:root {
+  --cor-texto: #111111;         /* Cor do texto principal */
+  --cor-texto-suave: #6b6b6b;   /* Cor do texto secundário */
+  --cor-linha: #e6e4df;         /* Cor das bordas e divisores */
+  --cor-fundo-pagina: #eeece7;  /* Cor do fundo da tela */
+  --cor-fundo-caixa: #ffffff;   /* Cor de fundo do card */
+  --cor-botao-preto: #141414;   /* Cor do botão principal */
+  --cor-botao-preto-hover: #000000;
+}
+
+/* -------- 2. RESET BÁSICO -------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--cor-fundo-pagina);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 32px;
+}
+
+/* -------- 3. CAIXA DE LOGIN -------- */
+.caixa-login {
+  width: 100%;
+  max-width: 840px;
+  display: flex;
+  background: var(--cor-fundo-caixa);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow:
+    0 24px 60px -18px rgba(20, 20, 20, 0.28),
+    0 2px 8px rgba(20, 20, 20, 0.06);
+}
+
+/* -------- 4. LADO ESQUERDO: FORMULÁRIO -------- */
+.lado-formulario {
+  flex: 1 1 54%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 44px 40px 28px;
+  min-width: 0;
+  background: var(--cor-fundo-caixa);
+}
+
+.conteudo-formulario {
+  width: 100%;
+  max-width: 290px;
+  margin: 0 auto;
+}
+
+.icone-topo {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.icone-topo svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* -------- 4.1 TÍTULO DA MARCA -------- */
+.titulo-marca {
+  text-align: center;
+  line-height: 0.82;
+  color: var(--cor-texto);
+  margin-bottom: 14px;
+}
+
+.titulo-marca .linha {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+}
+
+.titulo-marca .letra-grande {
+  font-family: 'Herr Von Muellerhoff', cursive;
+  font-size: 50px;
+  line-height: 0.7;
+  margin-right: -5px;
+}
+
+.titulo-marca .letras-pequenas {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: 23px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  padding-top: 6px;
+}
+
+.subtitulo {
+  text-align: center;
+  color: var(--cor-texto-suave);
+  font-size: 12.5px;
+  margin-bottom: 24px;
+}
+
+/* -------- 4.2 BOTÃO GOOGLE -------- */
+.botao-google {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--cor-linha);
+  background: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--cor-texto);
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease;
+}
+
+.botao-google:hover {
+  border-color: #c9c6bf;
+  background: #fafafa;
+}
+
+.botao-google svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+/* -------- 4.3 DIVISOR -------- */
+.divisor {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0;
+  color: var(--cor-texto-suave);
+  font-size: 11px;
+}
+
+.divisor::before,
+.divisor::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--cor-linha);
+}
+
+/* -------- 4.4 CAMPO DE EMAIL -------- */
+.campo-email {
+  width: 100%;
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid var(--cor-linha);
+  padding: 0 14px;
+  font-size: 13px;
+  font-family: 'Inter', sans-serif;
+  color: var(--cor-texto);
+  outline: none;
+  margin-bottom: 11px;
+  transition: border-color .15s ease;
+}
+
+.campo-email::placeholder {
+  color: #a8a49c;
+}
+
+.campo-email:focus {
+  border-color: #111111;
+}
+
+/* -------- 4.5 BOTÃO ENTRAR -------- */
+.botao-entrar {
+  width: 100%;
+  height: 40px;
+  border-radius: 999px;
+  border: none;
+  background: var(--cor-botao-preto);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background .15s ease;
+}
+
+.botao-entrar:hover {
+  background: var(--cor-botao-preto-hover);
+}
+
+/* -------- 4.6 TEXTO CADASTRO -------- */
+.texto-cadastro {
+  text-align: center;
+  font-size: 12px;
+  color: var(--cor-texto-suave);
+  margin-top: 16px;
+}
+
+.texto-cadastro a {
+  color: var(--cor-texto);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* -------- 4.7 RODAPÉ -------- */
+.rodape-links {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  font-size: 11px;
+  color: #9a968d;
+  padding-top: 20px;
+}
+
+.rodape-links a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.rodape-links a:hover {
+  color: var(--cor-texto-suave);
+}
+
+.rodape-links span {
+  color: #d8d5cd;
+}
+
+/* -------- 5. LADO DIREITO: IMAGEM -------- */
+.lado-imagem {
+  flex: 1 1 46%;
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.lado-imagem img {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: 100%;
+  width: auto;
+  min-width: 100%;
+  max-width: none;
+  transform: translateY(-50%);
+  object-fit: cover;
+  display: block;
+}
+
+/* -------- 6. RESPONSIVIDADE -------- */
+@media (max-width: 720px) {
+  .lado-imagem {
+    display: none;
+  }
+  body {
+    padding: 0;
+  }
+  .caixa-login {
+    border-radius: 0;
+    box-shadow: none;
+    min-height: 100vh;
+  }
+  .lado-formulario {
+    padding: 40px 28px;
+    padding-top: 64px;
+    justify-content: flex-start;
+  }
+}
+body {
+    background-image: url('../img/bg-login.jpg');
+    background-size: cover;
+    background-position: center;
+}

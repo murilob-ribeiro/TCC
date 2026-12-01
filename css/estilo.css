@@ -1,0 +1,720 @@
+/* =========================================================
+   ESTILO.CSS — TEMA GÓTICO / Y2K (PRETO & BRANCO)
+   Usado nas páginas do cliente: index.php, favoritos.php,
+   mostra_roupa.php. Header, rodapé e cards de produto ficam
+   todos aqui para manter a mesma cara em todo o site.
+   ========================================================= */
+
+/* Importa as variáveis, fontes globais e estilos base */
+@import url('base.css');
+
+/* =========================================================
+   1. CABEÇALHO DO SITE (HEADER)
+   ========================================================= */
+
+.site-header {
+    background: var(--branco);
+    border-bottom: 4px solid var(--preto);
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 14px 30px;
+    border-bottom: 1px solid var(--preto);
+    flex-wrap: wrap;
+}
+
+.topbar-lado {
+    flex: 1 1 0;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 140px;
+}
+
+.topbar-lado.direita {
+    justify-content: flex-end;
+}
+
+.busca-form {
+    flex: 2 1 380px;
+    display: flex;
+    justify-content: center;
+}
+
+.busca-caixa {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    max-width: 460px;
+    border: 2px solid var(--preto);
+    border-radius: 25px;
+    background: var(--branco);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.busca-caixa input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    padding: 10px 14px;
+    font-family: var(--fonte-mono);
+    font-size: .8rem;
+    letter-spacing: .5px;
+    background: transparent;
+    color: var(--preto);
+    box-sizing: border-box;
+}
+
+.busca-caixa input::placeholder {
+    color: #8a877e;
+}
+
+/* ===== CORREÇÃO SOMENTE DA LUPA ===== */
+
+.busca-caixa button.botao-lupa {
+    appearance: none;
+    -webkit-appearance: none;
+    flex: 0 0 44px;
+    width: 44px;
+    min-width: 44px;
+    height: auto;
+    min-height: 42px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: #000;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: none;
+    line-height: 1;
+    box-sizing: border-box;
+}
+
+.busca-caixa button.botao-lupa:hover {
+    background: #333;
+}
+
+/* Desenha o círculo da lupa */
+.busca-caixa button.botao-lupa .desenho-lupa {
+    position: relative;
+    display: block;
+    width: 15px;
+    height: 15px;
+    min-width: 15px;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+/* Desenha o cabo da lupa */
+.busca-caixa button.botao-lupa .desenho-lupa::after {
+    content: "";
+    position: absolute;
+    width: 8px;
+    height: 3px;
+    background: #fff;
+    border-radius: 2px;
+    right: -6px;
+    bottom: -3px;
+    transform: rotate(45deg);
+    transform-origin: center;
+}
+
+/* Links para Entrar/Cadastrar no topo */
+.link-conta {
+    font-family: var(--fonte-mono);
+    font-size: .75rem;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 1px solid transparent;
+    transition: .2s;
+    margin-right: 16px;
+}
+
+.link-conta:last-of-type {
+    margin-right: 0;
+}
+
+.link-conta:hover {
+    border-bottom-color: var(--preto);
+}
+
+/* Botão de favoritos */
+.icone-favoritos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: 2px solid var(--preto);
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 1.15rem;
+    background: var(--branco);
+    transition: .15s;
+    flex-shrink: 0;
+}
+
+.icone-favoritos:hover {
+    background: var(--preto);
+    color: var(--branco);
+    transform: scale(1.08);
+}
+
+/* =========================================================
+   2. LOGOTIPO E IDENTIDADE DA MARCA
+   ========================================================= */
+
+.marca {
+    text-align: center;
+    padding: 15px;
+    position: relative;
+}
+
+.marca .estrela {
+    font-size: .85rem;
+    letter-spacing: 4px;
+}
+
+.marca h1 {
+    font-family: var(--fonte-script);
+    font-weight: 700;
+    font-size: clamp(2.6rem, 6vw, 3.4rem);
+    line-height: 1;
+    letter-spacing: 1px;
+    padding: 10px;
+}
+
+.marca .tagline {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: .62rem;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--cinza-escuro);
+}
+
+/* =========================================================
+   3. NAVEGAÇÃO POR CATEGORIAS
+   ========================================================= */
+
+.nav-categorias {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 26px;
+    padding: 14px 20px;
+    border-top: 3px solid var(--preto);
+    background: var(--branco);
+}
+
+.nav-categorias a {
+    font-family: var(--fonte-titulo);
+    font-size: 1rem;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+    padding: 6px 4px;
+    border-bottom: 3px solid transparent;
+    transition: .2s;
+}
+
+.nav-categorias a:hover,
+.nav-categorias a.ativo {
+    border-bottom-color: var(--preto);
+}
+
+/* =========================================================
+   4. TÍTULOS DE SEÇÃO E RESULTADOS
+   ========================================================= */
+
+.titulo-secao {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 34px 40px 18px;
+}
+
+.titulo-secao h2 {
+    font-family: var(--fonte-titulo);
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.titulo-secao .traco {
+    flex: 1;
+    height: 1px;
+    background: var(--preto);
+}
+
+.resultado-busca {
+    padding: 0 40px 10px;
+    font-size: .8rem;
+    color: var(--cinza-escuro);
+}
+
+.resultado-busca a {
+    text-decoration: underline;
+}
+
+/* =========================================================
+   5. VITRINE DE PRODUTOS
+   ========================================================= */
+
+.grid-produtos {
+    flex: 1;
+    padding: 10px 40px 60px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.produto-card {
+    flex: 0 0 calc(25% - 26px);
+    position: relative;
+    background: var(--branco);
+    box-shadow: var(--sombra-dura);
+    transition: transform .18s ease, box-shadow .18s ease;
+    border-radius: 20px;
+}
+
+@media (max-width: 1080px) {
+    .produto-card {
+        flex-basis: calc(33.333% - 23px);
+    }
+}
+
+@media (max-width: 760px) {
+    .produto-card {
+        flex-basis: calc(50% - 17px);
+    }
+}
+
+@media (max-width: 460px) {
+    .produto-card {
+        flex-basis: 100%;
+    }
+}
+
+.produto-card:hover {
+    transform: translate(-3px, -3px);
+}
+
+.produto-card.indisponivel .imagem-produto img {
+    filter: grayscale(100%);
+    opacity: .45;
+}
+
+.produto-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+.favorito-btn {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 3;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 2px solid var(--preto);
+    background: var(--branco);
+    font-size: 1.15rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: .15s;
+}
+
+.favorito-btn:hover {
+    transform: scale(1.1);
+}
+
+.favorito-btn.ativo {
+    background: var(--preto);
+    color: var(--branco);
+}
+
+.tag-esgotado {
+    position: absolute;
+    top: 18px;
+    right: -34px;
+    z-index: 3;
+    background: var(--preto);
+    color: var(--branco);
+    font-family: var(--fonte-titulo);
+    font-size: .7rem;
+    letter-spacing: 2px;
+    padding: 6px 40px;
+    transform: rotate(35deg);
+    box-shadow: 0 2px 0 rgba(0, 0, 0, .4);
+}
+
+.imagem-produto {
+    width: 100%;
+    height: 270px;
+    overflow: hidden;
+    border-bottom: 2px solid var(--preto);
+    background: var(--cinza-claro);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+}
+
+.imagem-produto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.info-produto {
+    padding: 14px 16px 18px;
+}
+
+.nome-produto {
+    font-family: var(--fonte-titulo);
+    font-size: .85rem;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    min-height: 2.1em;
+}
+
+.linha-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: .78rem;
+}
+
+.tamanho-produto {
+    border: 1.5px solid var(--preto);
+    padding: 2px 8px;
+    font-size: .68rem;
+    letter-spacing: 1px;
+}
+
+.preco-produto {
+    font-family: var(--fonte-titulo);
+    font-size: 1rem;
+}
+
+.status-inline {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: .65rem;
+    letter-spacing: 2px;
+    color: var(--cinza-escuro);
+}
+
+/* =========================================================
+   6. ESTADO VAZIO
+   ========================================================= */
+
+.estado-vazio {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.estado-vazio .simbolo {
+    font-size: 3rem;
+}
+
+.estado-vazio h3 {
+    font-family: var(--fonte-titulo);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.estado-vazio p {
+    color: var(--cinza-escuro);
+    font-size: .85rem;
+    max-width: 340px;
+}
+
+.estado-vazio a.botao {
+    margin-top: 8px;
+}
+
+/* =========================================================
+   6.1 PÁGINA DO PRODUTO (mostra_roupa.php)
+   ---------------------------------------------------------
+   Foto grande à esquerda e informações à direita.
+   No celular as duas colunas empilham.
+   ========================================================= */
+
+.detalhe-produto {
+    flex: 1;
+    display: flex;
+    align-items: flex-start;
+    gap: 48px;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 40px 70px;
+}
+
+.detalhe-imagem {
+    position: relative;
+    flex: 0 0 46%;
+    overflow: hidden;
+    background: var(--branco);
+    border: 1px solid var(--linha);
+    border-radius: 20px;
+    box-shadow: var(--sombra-suave);
+}
+
+.detalhe-imagem img {
+    width: 100%;
+    height: auto;
+    max-height: 620px;
+    object-fit: contain;
+}
+
+.detalhe-imagem.indisponivel img {
+    filter: grayscale(100%);
+    opacity: .45;
+}
+
+.detalhe-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.detalhe-info .voltar {
+    font-size: .72rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--cinza-texto);
+    transition: color .2s;
+}
+
+.detalhe-info .voltar:hover {
+    color: var(--preto);
+}
+
+.detalhe-info h1 {
+    font-family: var(--fonte-serif);
+    font-weight: 600;
+    font-size: 2.2rem;
+    line-height: 1.1;
+    letter-spacing: .5px;
+    overflow-wrap: anywhere;
+}
+
+.detalhe-preco {
+    font-family: var(--fonte-serif);
+    font-weight: 600;
+    font-size: 1.7rem;
+    color: var(--preto);
+}
+
+.detalhe-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.chip {
+    display: inline-block;
+    padding: 5px 14px;
+    border: 1px solid var(--preto);
+    border-radius: 999px;
+    font-size: .72rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.chip.disponivel {
+    border-color: var(--verde-disp);
+    color: var(--verde-disp);
+}
+
+.detalhe-descricao {
+    font-size: .95rem;
+    line-height: 1.7;
+    color: var(--cinza-texto);
+    overflow-wrap: anywhere;
+}
+
+.detalhe-acoes {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 6px;
+}
+
+/* o coração da página do produto fica ao lado do botão,
+   e não "flutuando" em cima da foto como nos cards */
+.detalhe-acoes .favorito-btn {
+    position: static;
+    width: 46px;
+    height: 46px;
+    flex: 0 0 46px;
+    font-size: 1.3rem;
+}
+
+.aviso-contato {
+    padding-top: 16px;
+    border-top: 1px solid var(--linha);
+    font-size: .8rem;
+    line-height: 1.6;
+    color: var(--cinza-texto);
+}
+
+@media (max-width: 760px) {
+    .detalhe-produto {
+        flex-direction: column;
+        gap: 28px;
+        padding: 24px 20px 50px;
+    }
+
+    .detalhe-imagem {
+        flex-basis: auto;
+        width: 100%;
+    }
+
+    .detalhe-info h1 {
+        font-size: 1.8rem;
+    }
+}
+
+/* =========================================================
+   BANNER
+   ---------------------------------------------------------
+   A imagem ocupa 100% da largura e a altura se ajusta sozinha
+   (height:auto), então o banner NUNCA é cortado, em qualquer
+   tamanho de tela. Não use altura fixa nem object-fit:cover.
+   ========================================================= */
+
+.banner-site {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    line-height: 0;
+}
+
+.banner-site img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin: 0;
+}
+
+
+/* =========================================================
+   RODAPÉ — TOMIE BRECHÓ
+   ========================================================= */
+
+.footer {
+    box-sizing: border-box;
+    width: 100%;
+    margin-top: auto;              /* cola o rodapé no fim da página */
+    padding: 35px 25px;
+    background: #1b1815;
+    color: #fff;
+}
+
+.footer .redes-sociais {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.footer .instagram-link {
+    display: flex;
+    flex: 0 1 260px;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    color: #fff;
+    text-decoration: none;
+}
+
+/* Tamanho dos ícones (Instagram, TikTok e WhatsApp são todos <svg>) */
+.footer .icone-social {
+    display: block;
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
+    max-width: 30px;
+    fill: currentColor;
+}
+
+.footer .instagram-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.footer .instagram-text .titulo {
+    margin-bottom: 5px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.footer .instagram-text .usuario {
+    font-size: 12px;
+    opacity: .75;
+    overflow-wrap: anywhere;
+}
+
+.footer .instagram-link:hover {
+    opacity: .75;
+}
+
+@media (max-width: 600px) {
+    .footer {
+        padding: 28px 18px;
+    }
+
+    .footer .redes-sociais {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+    }
+
+    .footer .instagram-link {
+        flex-basis: auto;
+        width: 100%;
+    }
+}

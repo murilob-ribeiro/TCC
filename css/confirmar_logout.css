@@ -1,0 +1,146 @@
+/* =========================================================
+   AVISO "TEM CERTEZA QUE QUER SAIR?"
+   Aparece quando alguém clica em qualquer link "Sair".
+   É independente do resto do site (cores e fontes próprias),
+   por isso funciona igual na loja e nas telas da dona.
+   O HTML do aviso é criado pelo js/confirmar_logout.js.
+   ========================================================= */
+
+.sair-fundo {
+    --sair-preto: #111111;
+    --sair-branco: #ffffff;
+    --sair-cinza: #6b6b6b;
+    --sair-linha: #e4e4e4;
+    --sair-vermelho: #c62828;
+
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(0, 0, 0, .55);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    animation: sairFundo .18s ease-out;
+}
+
+.sair-fundo[hidden] {
+    display: none !important;
+}
+
+.sair-caixa {
+    width: min(380px, 100%);
+    padding: 32px 28px 26px;
+    text-align: center;
+    background: var(--sair-branco);
+    color: var(--sair-preto);
+    border: 2px solid var(--sair-preto);
+    border-radius: 20px;                        /* mesmo estilo do menu do perfil e dos cards */
+    box-shadow: 6px 6px 0 var(--sair-preto);
+    font-family: 'Jost', 'Inter', sans-serif;
+    animation: sairCaixa .22s cubic-bezier(.2, .8, .3, 1);
+}
+
+/* círculo com o ícone de sair */
+.sair-icone {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: var(--sair-preto);
+    color: var(--sair-branco);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sair-icone svg {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.sair-titulo {
+    margin: 0 0 8px;
+    font-size: 1.4rem;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.sair-texto {
+    margin: 0 0 24px;
+    font-size: .92rem;
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--sair-cinza);
+}
+
+.sair-botoes {
+    display: flex;
+    gap: 10px;
+}
+
+.sair-botao {
+    flex: 1;
+    padding: 13px 10px;
+    border: 1.5px solid var(--sair-preto);
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: .72rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background .18s ease, color .18s ease, border-color .18s ease;
+}
+
+/* "Cancelar" — contorno */
+.sair-cancelar {
+    background: var(--sair-branco);
+    color: var(--sair-preto);
+}
+
+.sair-cancelar:hover {
+    background: #f2f2f2;
+}
+
+/* "Sim, sair" — preenchido, vira vermelho ao passar o mouse */
+.sair-confirmar {
+    background: var(--sair-preto);
+    color: var(--sair-branco);
+}
+
+.sair-confirmar:hover {
+    background: var(--sair-vermelho);
+    border-color: var(--sair-vermelho);
+}
+
+.sair-botao:focus-visible {
+    outline: 2px solid var(--sair-preto);
+    outline-offset: 3px;
+}
+
+@keyframes sairFundo {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes sairCaixa {
+    from { opacity: 0; transform: translateY(10px) scale(.95); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 400px) {
+    .sair-botoes { flex-direction: column-reverse; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sair-fundo, .sair-caixa { animation: none; }
+    .sair-botao { transition: none; }
+}
